@@ -46,18 +46,8 @@ async function resolveOrCreateCustomer(
     const customer = found.data[0];
     if (customer) return customer.id;
   }
-  if (options.email) {
-    const existing = await stripe.customers.list({ email: options.email, limit: 1 });
-    const customer = existing.data[0];
-    if (customer) {
-      if (options.userId && customer.metadata?.["userId"] !== options.userId) {
-        await stripe.customers.update(customer.id, {
-          metadata: { ...customer.metadata, userId: options.userId },
-        });
-      }
-      return customer.id;
-    }
-  }
+  // Never match by email: emails are not proven, so an email match could hand
+  // one person's billing account to someone else.
   const created = await stripe.customers.create({
     ...(options.email && { email: options.email }),
     ...(options.userId && { metadata: { userId: options.userId } }),
