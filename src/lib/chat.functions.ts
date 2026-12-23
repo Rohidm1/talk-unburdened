@@ -36,6 +36,15 @@ export const startChat = createServerFn({ method: "POST" })
         : profile.chat_credits + profile.free_credits;
     if (allowance <= 0) return deny(mode === "free" ? "free_used" : "no_credit");
 
+    // Only chat partners that are currently shown on the site can be chosen.
+    const { data: listener } = await supabaseAdmin
+      .from("listeners")
+      .select("id")
+      .eq("id", data.listenerId)
+      .eq("is_active", true)
+      .maybeSingle();
+    if (!listener) return deny("busy");
+
     const { data: agentId } = await supabaseAdmin.rpc("assign_chat_agent", {
       _listener_id: data.listenerId,
       _client_id: userId,
