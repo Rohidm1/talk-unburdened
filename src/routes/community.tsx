@@ -14,9 +14,9 @@ import { FloatingChat } from "@/components/site/FloatingChat";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 
-const title = "Anontalk Community – Anonymous Discussions & Confessions";
+const title = "Free Anonymous Community – Discussions & Confessions | Anontalk";
 const description =
-  "Anonymous discussions on relationships, ethics, unpopular opinions and confessions. Post, reply and see new comments live.";
+  "Free anonymous discussions on relationships, ethics, unpopular opinions and confessions. Post, reply and see new comments live.";
 
 const TOPICS = [
   { id: "loneliness", label: "Loneliness", prompt: "When do you feel most alone — and what helps?" },

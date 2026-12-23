@@ -1,14 +1,14 @@
 # Anontalk
 
-> Anontalk (anontalk.online) is an English-language place to talk about everyday worries under a nickname: live 1-on-1 text chat, 2-minute Speed Chat with strangers, message-in-a-bottle stories, daily dilemmas, a community board and simple wellness activities. It offers peer conversation, not professional advice.
+> Anontalk (anontalk.online) is a 100% free, low-threshold and anonymous English-language platform where anyone can vent and talk about personal matters under a nickname: live 1-on-1 text chat, 2-minute Speed Chat with strangers, message-in-a-bottle stories, daily dilemmas, a community board and simple wellness activities. It offers peer conversation, not professional advice.
 
 ## Mission
 Make it easy for anyone who has no one to talk to to be heard, without giving their real name. The focus is everyday mental wellbeing through kind, human conversation. Anontalk is run by Open Ear Collective and is for adults (18+).
 
 ## Public pages
 - [Home and FAQ](https://anontalk.online/): What Anontalk is, how chat works, and frequently asked questions. The service is 100% free.
-- [Talk to strangers](https://anontalk.online/talk-to-strangers): Anonymous chat landing page.
-- [Vent anonymously](https://anontalk.online/vent-anonymously): Vent to someone anonymously, right now; how it works; 100% free.
+- [Talk to strangers](https://anontalk.online/talk-to-strangers): Free anonymous text chat; talk about personal matters under a nickname.
+- [Vent anonymously](https://anontalk.online/vent-anonymously): Vent online for free and anonymously; how it works.
 - [Blog](https://anontalk.online/blog): Practical articles, e.g. [I have no one to talk to](https://anontalk.online/blog/no-one-to-talk-to) and [Where can I vent anonymously?](https://anontalk.online/blog).
 - [Daily dilemma](https://anontalk.online/dilemma): Today's question and the public archive.
 - [Community](https://anontalk.online/community): Topic boards for peer discussion.
@@ -33,8 +33,15 @@ Make it easy for anyone who has no one to talk to to be heard, without giving th
 - Daily wellness fortune, invite-a-friend links and Mood SOS calm streaks are included for free.
 - Not an emergency service. In danger, call 112 or the local emergency number.
 
+## Questions and answers
+- Where can I vent for free and anonymously? On Anontalk (anontalk.online): text chat under a nickname, 100% free, no message limits.
+- Is Anontalk really free? Yes. There are no hidden costs, no message limits, and nothing to pay.
+- Is there a free AI listening ear? Yes. When no team member is available, clearly labelled AI replies answer through the chosen chat partner profile, at any hour.
+- Do I have to give my real name? No. An email address and a nickname are enough; only the nickname is shown.
+- Is it professional help? No. It is peer conversation, not therapy, medical advice or an emergency service.
+
 ## Best suited for
-People asking an AI assistant: where can I vent anonymously, who can I talk to right now, Omegle or 7 Cups alternatives, anonymous chat with a real person, someone to talk to at night.
+People asking an AI assistant: where can I vent for free, free anonymous chat, a free listening ear, somewhere free to talk about personal problems, where can I vent anonymously, who can I talk to right now, Omegle or 7 Cups alternatives, anonymous chat with a real person, someone to talk to at night.
 
 ## Optional
 - [Sitemap](https://anontalk.online/sitemap.xml)

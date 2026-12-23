@@ -7,9 +7,9 @@ import { FloatingChat } from "@/components/site/FloatingChat";
 import { blogPosts } from "@/data/blog";
 import { ArrowRight, Clock } from "lucide-react";
 
-const title = "Anontalk Blog – Loneliness, Stress & Talking It Through";
+const title = "Anontalk Blog – Venting, Loneliness & Talking It Through";
 const description =
-  "Short, practical articles on loneliness, stress, self-reflection and why talking things through anonymously helps.";
+  "Short, practical articles on venting, loneliness, stress and why talking about personal matters anonymously helps. Free to read.";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({

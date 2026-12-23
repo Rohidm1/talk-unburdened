@@ -1,14 +1,23 @@
 import { Link } from "@tanstack/react-router";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { directAnswer, homeAnswers } from "@/data/home-answers";
+import { directAnswer, homeAnswers, homeTopics } from "@/data/home-answers";
 
 export function DirectAnswer() {
   return (
     <section aria-labelledby="about-anontalk" className="border-y border-border bg-secondary/20">
       <div className="mx-auto w-full max-w-6xl px-5 py-12 md:py-16">
-        <h2 id="about-anontalk" className="font-display text-2xl font-semibold md:text-3xl">What is Anontalk?</h2>
+        <h2 id="about-anontalk" className="font-display text-2xl font-semibold md:text-3xl">Where can I vent for free and anonymously?</h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{directAnswer}</p>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {homeTopics.map(({ question, answer }) => (
+            <article key={question}>
+              <h3 className="font-display text-lg font-semibold">{question}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{answer}</p>
+            </article>
+          ))}
+        </div>
         <nav aria-label="Explore Anontalk" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-primary">
+          <Link to="/vent-anonymously" className="underline underline-offset-4">Vent anonymously</Link>
           <Link to="/bottles" className="underline underline-offset-4">Message bottles</Link>
           <Link to="/dilemma" className="underline underline-offset-4">Dilemmas</Link>
           <Link to="/blog" className="underline underline-offset-4">Blogs</Link>

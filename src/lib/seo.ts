@@ -50,6 +50,25 @@ export function websiteSchema(description: string) {
   };
 }
 
+/** The service as a free web app, so search and answer engines can state it costs nothing. */
+export function webApplicationSchema(description: string, path = "/") {
+  return {
+    "@context": "https://schema.org", "@type": "WebApplication", "@id": `${SITE_URL}/#webapp`,
+    name: "Anontalk", url: new URL(path, SITE_URL).href, description, inLanguage: "en",
+    applicationCategory: "CommunicationApplication", operatingSystem: "Any (web browser)",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+    featureList: [
+      "Free anonymous 1-on-1 text chat under a nickname",
+      "Vent and talk about personal matters with no message limit",
+      "Labelled AI replies when no team member is available",
+      "Speed Chat, community board, message bottles, dilemmas and wellness tools",
+    ],
+    audience: { "@type": "PeopleAudience", suggestedMinAge: 18 },
+    publisher: { "@id": organizationSchema["@id"] },
+  };
+}
+
 export function blogSchema(post: { slug: string; title: string; excerpt: string; date: string; updated?: string }) {
   const url = `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`;
   return {

@@ -46,7 +46,7 @@ import { TrustBadges } from "@/components/site/TrustBadges";
 import { DailyFortune } from "@/components/site/Rewards";
 import { SosCard } from "@/components/site/SosCard";
 import { homeTitle, homeDescription, homeAnswers } from "@/data/home-answers";
-import { pageHead, jsonLd, faqSchema, websiteSchema } from "@/lib/seo";
+import { pageHead, jsonLd, faqSchema, websiteSchema, webApplicationSchema } from "@/lib/seo";
 
 
 export const Route = createFileRoute("/")({
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/")({
   }),
   head: () => ({
     ...pageHead({ title: homeTitle, description: homeDescription, path: "/" }),
-    scripts: [jsonLd(faqSchema(homeAnswers)), jsonLd(websiteSchema(homeDescription))],
+    scripts: [jsonLd(faqSchema(homeAnswers)), jsonLd(websiteSchema(homeDescription)), jsonLd(webApplicationSchema(homeDescription))],
   }),
   component: HomePage,
 });

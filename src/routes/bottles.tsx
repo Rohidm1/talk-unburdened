@@ -15,7 +15,7 @@ import { useAuth } from "@/hooks/useAuth";
 
 const title = "Message in a Bottle – Share Anonymously | Anontalk";
 const description =
-  "Drop an anonymous message into the ocean, fish up someone else's, and send a kind echo back. No names, ever.";
+  "Drop an anonymous message into the ocean for free, fish up someone else's, and send a kind echo back. No names, ever.";
 
 export const Route = createFileRoute("/bottles")({
   head: () => ({

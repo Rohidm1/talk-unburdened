@@ -11,9 +11,9 @@ import { Footer } from "@/components/site/Sections";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 
-const title = "Speed-Chat – 2-Minute Anonymous Chats With Strangers | Anontalk";
+const title = "Speed-Chat – Free 2-Minute Anonymous Chats | Anontalk";
 const description =
-  "Get matched with a random stranger for a 2-minute anonymous chat. Both want more time? Extend it. No names, no contact details.";
+  "Get matched with a random stranger for a free 2-minute anonymous chat. Both want more time? Extend it. No names, no contact details.";
 
 export const Route = createFileRoute("/speed-chat")({
   head: () => ({

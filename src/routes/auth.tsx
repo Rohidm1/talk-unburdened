@@ -13,7 +13,7 @@ import { listeners } from "@/data/listeners";
 
 type AuthSearch = { partner?: string; redirect?: string };
 
-const title = "Sign in to Anontalk — anonymous, alias-only accounts";
+const title = "Sign in to Anontalk — free, anonymous, alias-only accounts";
 const description =
   "Create an alias-only Anontalk account to chat anonymously. Completely free with no message limits, no real name required.";
 

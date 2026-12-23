@@ -20,12 +20,17 @@ import { Footer } from "@/components/site/Sections";
 import { ParticleField } from "@/components/site/ParticleField";
 import { Reveal } from "@/components/site/Reveal";
 
-const title = "Talk to Strangers Online — Anonymous Chat";
+import { jsonLd, webApplicationSchema } from "@/lib/seo";
+const title = "Talk to Strangers Online — Free Anonymous Chat | Anontalk";
 const description =
-  "Chat with strangers anonymously, text only. Pick an alias and start typing. 100% free with no message limits. No video, no real names, no waiting room.";
+  "Free anonymous chat, text only. Pick a nickname and talk about personal matters with no message limits. No video, no real names, no waiting room.";
 const url = "https://anontalk.online/talk-to-strangers";
 
 const faqs = [
+  {
+    q: "Where can I talk about personal matters for free and anonymously?",
+    a: "On Anontalk. You chat by text under a nickname about whatever is on your mind. It is 100% free, with no message limits and nothing to pay.",
+  },
   {
     q: "Is this a good Omegle alternative?",
     a: "It is text-only and anonymous, but calmer. There is no random video, no cam roulette and no strangers watching you. You pick an alias and start typing. Speed Chat matches you with another real user; chat partner profiles are personas run by our team, and available team members have priority, with labelled AI fallback when none can handle the chat.",
@@ -69,6 +74,7 @@ export const Route = createFileRoute("/talk-to-strangers")({
           })),
         }),
       },
+      jsonLd(webApplicationSchema(description, "/talk-to-strangers")),
     ],
   }),
   component: TalkToStrangersPage,

@@ -13,12 +13,17 @@ import { Footer } from "@/components/site/Sections";
 import { ParticleField } from "@/components/site/ParticleField";
 import { Reveal } from "@/components/site/Reveal";
 
-const title = "Vent to Someone Anonymously — Anontalk";
+import { jsonLd, webApplicationSchema } from "@/lib/seo";
+const title = "Vent Online for Free, Anonymously | Anontalk";
 const description =
-  "Need to vent to someone anonymously? Pick an alias and type it out on Anontalk, with team-run profiles and labelled AI fallback. Text only, no real name, 100% free.";
+  "Vent online for free and get it off your chest. Pick a nickname and type it out to a listening ear, with labelled AI replies when the team is away. No limits.";
 const url = "https://anontalk.online/vent-anonymously";
 
 const faqs = [
+  {
+    q: "Where can I vent for free online?",
+    a: "On Anontalk. You vent by text under a nickname, it is 100% free, and there is no limit on how many messages you send.",
+  },
   {
     q: "Can I really vent to someone without telling them who I am?",
     a: "Yes. You choose an alias when you sign up and that is the only thing your chat partner sees. We never show your real name, email or phone number.",
@@ -62,6 +67,7 @@ export const Route = createFileRoute("/vent-anonymously")({
           })),
         }),
       },
+      jsonLd(webApplicationSchema(description, "/vent-anonymously")),
     ],
   }),
   component: VentPage,
