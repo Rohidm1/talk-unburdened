@@ -115,7 +115,7 @@ export const en = {
     q8: "Is there a limit on how many messages I can send?",
     a8: "No. You can chat with any chat partner for as long as you like.",
     q9: "Are Speed Chat, the community and bottles free too?",
-    a9: "Yes. Every feature is free. A few gentle limits keep things friendly, such as two bottles and three Speed Chats per day.",
+    a9: "Yes. Every feature is free. Bottles, Speed Chat and community messages have no daily or posting quotas. Content safety rules still apply.",
     q10: "Do you keep my messages?",
     a10: "Phone numbers, email addresses and financial details are automatically masked, and nothing is ever tied to your real identity.",
   },

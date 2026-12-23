@@ -51,7 +51,7 @@ export const homeAnswers: readonly Answer[] = [
   },
   {
     question: "How does the bottles (message in a bottle) system work?",
-    answer: "With an account you write a message and leave it as an online message bottle. Another member can find a random bottle and leave a short reply. You can send up to two bottles per day; don't include personal details.",
+    answer: "With an account you write a message and leave it as an online message bottle. Another member can find a random bottle and leave a short reply. There is no daily bottle limit; don't include personal details.",
   },
   {
     question: "Do I need an account to take part?",

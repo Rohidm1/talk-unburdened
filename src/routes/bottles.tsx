@@ -105,7 +105,7 @@ function BottlesPage() {
     if (!(await confirmSafeToSend(body))) return;
     const { error } = await supabase.from("bottles").insert({ user_id: user.id, body });
     if (error) {
-      toast.error(error.message.includes("daily_limit") ? "You can drop 2 bottles a day. Come back tomorrow!" : "Could not drop your bottle.");
+      toast.error("Could not drop your bottle.");
       return;
     }
     setDraft("");
@@ -197,7 +197,7 @@ function BottlesPage() {
                 className="mt-3 w-full rounded-2xl border border-input bg-background/50 p-3 text-sm"
               />
               <div className="mt-2 flex items-center justify-between">
-                <span className="text-xs text-muted-foreground">{draft.length}/280 · 2 per day · free</span>
+                <span className="text-xs text-muted-foreground">{draft.length}/280 · free · no daily limit</span>
                 <button type="button" onClick={drop} className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground">Drop it in the sea</button>
               </div>
             </section>

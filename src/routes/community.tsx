@@ -58,7 +58,7 @@ function timeAgo(iso: string) {
 }
 
 function postError(message: string) {
-  toast.error(message.includes("toxic") ? "That breaks our community rules." : message.includes("slow_down") ? "Slow down a little and try again in a minute." : "Could not post.");
+  toast.error(message.includes("toxic") ? "That breaks our community rules." : "Could not post.");
 }
 
 function SignInPrompt() {

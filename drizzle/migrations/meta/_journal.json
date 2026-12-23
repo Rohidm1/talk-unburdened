@@ -127,6 +127,13 @@
       "when": 1798040874554,
       "tag": "0017_make_everything_free",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798057159916,
+      "tag": "0018_remove_bottle_speed_community_quotas",
+      "breakpoints": true
     }
   ]
 }

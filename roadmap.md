@@ -49,3 +49,5 @@
 - [ ] Buddies from Full Chat — not applicable (Full Chat partners are team members, not users); confirm with user
 - [x] Platform made 100% free: unlimited messages, checkout/credits/paywall removed, all copy and FAQ updated; verified 7 chat messages plus a labelled AI reply with a test account. Goes live on next publish.
 - [x] SEO/AEO for the free platform: keyword titles/descriptions, WebApplication (free, price 0) + FAQ schema on home and both landing pages, question-style headings, llms.txt Q&A; venting-first AI tone; all 10 chat partners verified replying. Goes live on next publish.
+
+- [x] Removed bottle, Speed Chat and community usage quotas. Three live regression tests passed above the former thresholds; new unlimited-use text checked in the browser; temporary test content removed.

@@ -43,7 +43,6 @@ type Match = {
 type Msg = { id: string; user_id: string; body: string };
 
 const ERRORS: Record<string, string> = {
-  daily_limit: "You've had 3 speed-chats today. Come back tomorrow!",
   blocked: "Your account is on hold.",
   toxic: "That message breaks our rules and wasn't sent.",
   closed: "This chat has ended.",
@@ -265,7 +264,7 @@ function SpeedChatPage() {
             >
               {state === "ended" ? "Find someone new" : "Find a stranger"}
             </button>
-            <p className="mt-3 text-xs text-muted-foreground">3 speed-chats per day · completely free</p>
+            <p className="mt-3 text-xs text-muted-foreground">Unlimited speed-chats · completely free</p>
             <label className="mt-3 inline-flex min-h-10 items-center gap-2 text-xs text-muted-foreground">
               <input type="checkbox" checked={autoRotate} onChange={(e) => setAutoRotate(e.target.checked)} className="size-4 accent-[var(--primary)]" />
               Automatically find the next person when time's up
