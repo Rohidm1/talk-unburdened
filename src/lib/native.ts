@@ -1,5 +1,5 @@
 /**
- * Native-feel helpers: haptics, system notifications and the global paywall trigger.
+ * Native-feel helpers: haptics and system notifications.
  * Every function is safe to call during SSR (it just does nothing).
  */
 import { isMuted, playSfx, type SfxName } from "@/lib/sfx";
@@ -66,15 +66,4 @@ export async function enableNotifications(): Promise<NotificationPermission | "u
     await navigator.serviceWorker.register("/push-sw.js", { scope: "/" }).catch(() => undefined);
   }
   return result;
-}
-
-/** Opens the credit paywall from anywhere (mounted once in the root layout). */
-export function openPaywall(reason: "free_used" | "no_credit" = "no_credit") {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent("at:paywall", { detail: reason }));
-}
-
-/** True when a database error means the user has no credits left. */
-export function isNoCreditError(message: string | undefined | null): boolean {
-  return !!message && message.includes("no_credit");
 }

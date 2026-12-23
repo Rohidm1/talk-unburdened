@@ -50,7 +50,7 @@ export function ReportsPanel() {
   });
 
   const act = async (id: string, action: "dismiss" | "hide" | "suspend") => {
-    if (action === "suspend" && !window.confirm("Suspend this account? They won't be able to send messages or buy credits.")) return;
+    if (action === "suspend" && !window.confirm("Suspend this account? They won't be able to send messages.")) return;
     const { error } = await supabase.rpc("admin_resolve_report", { _report_id: id, _action: action });
     if (error) return void toast.error(error.message.includes("no_account") ? "No account linked to this report." : "Action failed.");
     toast.success(action === "dismiss" ? "Dismissed." : action === "hide" ? "Content hidden." : "Account suspended.");

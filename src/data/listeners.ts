@@ -1,4 +1,3 @@
-import { CREDIT_PACKAGE_LIST, type CreditPackageKey } from "@/lib/credit-packages";
 
 export type ListenerStatus = "online" | "busy" | "offline";
 
@@ -141,24 +140,3 @@ export const listeners: Listener[] = [
     years: 3,
   },
 ];
-
-// Pricing lives in src/lib/credit-packages.ts, which is also what Stripe is
-// billed against. These are thin view models derived from that single source.
-export type CreditPackage = {
-  id: string;
-  key: CreditPackageKey;
-  credits: number;
-  /** Free bonus credits added on top of `credits`. */
-  bonus: number;
-  priceEur: number;
-  popular: boolean;
-};
-
-export const creditPackages: CreditPackage[] = CREDIT_PACKAGE_LIST.map((p) => ({
-  id: p.key,
-  key: p.key,
-  credits: p.credits,
-  bonus: p.bonus,
-  priceEur: p.cents / 100,
-  popular: p.popular === true,
-}));

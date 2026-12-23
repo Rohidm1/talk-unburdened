@@ -24,7 +24,6 @@ import { VisitTracker } from "@/components/site/VisitTracker";
 import { GoogleAdsTag } from "@/components/site/GoogleAdsTag";
 import { BottomNav } from "@/components/site/BottomNav";
 import { ConsentBanner } from "@/components/site/ConsentBanner";
-import { GlobalPaywall } from "@/components/site/GlobalPaywall";
 import { getConsent } from "@/lib/consent";
 import { SafeBoundary } from "@/components/site/SafeBoundary";
 import { SosOverlay } from "@/components/site/SosOverlay";
@@ -269,7 +268,6 @@ function RootComponent() {
         <SafeBoundary name="visit-tracker"><SiteOnly><VisitTracker /></SiteOnly></SafeBoundary>
         <SafeBoundary name="google-ads"><SiteOnly><GoogleAdsTag /></SiteOnly></SafeBoundary>
         <PublicOnly>
-          <SafeBoundary name="paywall"><GlobalPaywall /></SafeBoundary>
           <SafeBoundary name="bottom-nav"><BottomNav /></SafeBoundary>
           <SafeBoundary name="safety"><SafetyPrompt /><ReportDialog /><SosOverlay /></SafeBoundary>
           <SafeBoundary name="referral"><ReferralRedeemer /><WellnessReminder /></SafeBoundary>
@@ -282,7 +280,7 @@ function RootComponent() {
   );
 }
 
-/** Customer pop-ups (welcome, paywall, SOS, bottom bar) never show inside the team portal. */
+/** Customer pop-ups (welcome, SOS, bottom bar) never show inside the team portal. */
 function PublicOnly({ children }: { children: import("react").ReactNode }) {
   const pathname = useRouterState({ select: (st) => st.location.pathname });
   if (isPortalAddress()) return null;

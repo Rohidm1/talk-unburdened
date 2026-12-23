@@ -5,10 +5,10 @@ import { REF_KEY } from "@/components/site/ReferralRedeemer";
 export const Route = createFileRoute("/invite/$code")({
   head: () => ({
     meta: [
-      { title: "You're invited to Anontalk – 5 bonus credits" },
-      { name: "description", content: "A friend invited you to Anontalk. Sign up and you both get 5 bonus credits to chat anonymously." },
+      { title: "You're invited to Anontalk – free anonymous chat" },
+      { name: "description", content: "A friend invited you to Anontalk. Sign up and chat anonymously, 100% free with no message limits." },
       { property: "og:title", content: "You're invited to Anontalk" },
-      { property: "og:description", content: "Sign up through this invite and you both get 5 bonus credits." },
+      { property: "og:description", content: "Sign up through this invite and chat anonymously for free." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -31,7 +31,7 @@ function InvitePage() {
       <div>
         <p className="text-4xl" aria-hidden>💌</p>
         <h1 className="mt-4 font-display text-2xl font-semibold">A friend invited you</h1>
-        <p className="mt-2 text-muted-foreground">Sign up and you'll both get 5 bonus credits.</p>
+        <p className="mt-2 text-muted-foreground">Sign up and start chatting. It is completely free.</p>
       </div>
     </main>
   );

@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { markSeen } from "@/hooks/useBadges";
-import { haptic, isNoCreditError, openPaywall } from "@/lib/native";
+import { haptic } from "@/lib/native";
 import { confirmSafeToSend } from "@/lib/safety";
 import { ReportButton } from "@/components/site/ReportDialog";
 import "@/lib/i18n";
@@ -66,7 +66,7 @@ function Ocean({ onFish, busy, casting }: { onFish: () => void; busy: boolean; c
         disabled={busy}
         className="glow-cta absolute bottom-5 left-1/2 min-h-12 -translate-x-1/2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground disabled:opacity-50"
       >
-        {busy ? "Fishing…" : "Fish up a bottle · 1 credit"}
+        {busy ? "Fishing…" : "Fish up a bottle"}
       </button>
     </div>
   );
@@ -105,7 +105,6 @@ function BottlesPage() {
     if (!(await confirmSafeToSend(body))) return;
     const { error } = await supabase.from("bottles").insert({ user_id: user.id, body });
     if (error) {
-      if (isNoCreditError(error.message)) return openPaywall();
       toast.error(error.message.includes("daily_limit") ? "You can drop 2 bottles a day. Come back tomorrow!" : "Could not drop your bottle.");
       return;
     }
@@ -123,7 +122,6 @@ function BottlesPage() {
     const { data, error } = await supabase.rpc("fish_bottle");
     setBusy(false);
     if (error) {
-      if (isNoCreditError(error.message)) return openPaywall();
       toast.error("Could not open a bottle. Please try again.");
       return;
     }
@@ -139,7 +137,6 @@ function BottlesPage() {
     if (!(await confirmSafeToSend(body))) return;
     const { error } = await supabase.from("bottle_echoes").insert({ bottle_id: fished.id, user_id: user.id, body });
     if (error) {
-      if (isNoCreditError(error.message)) return openPaywall();
       toast.error("Could not send your echo.");
       return;
     }
@@ -182,7 +179,7 @@ function BottlesPage() {
                   className="mt-4 w-full rounded-2xl border border-input bg-background/50 p-3 text-sm"
                 />
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" onClick={sendEcho} className="min-h-12 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground">Send echo · 1 credit</button>
+                  <button type="button" onClick={sendEcho} className="min-h-12 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground">Send echo</button>
                   <Link to="/" search={{ chat: 1 }} className="rounded-full border border-border px-5 py-2 text-sm">Start an anonymous chat</Link>
                   <button type="button" onClick={() => setFished(null)} className="px-3 py-2 text-sm text-muted-foreground">Throw back</button>
                   <ReportButton target={{ type: "bottle", id: fished.id, onDone: () => setFished(null) }} />
@@ -200,7 +197,7 @@ function BottlesPage() {
                 className="mt-3 w-full rounded-2xl border border-input bg-background/50 p-3 text-sm"
               />
               <div className="mt-2 flex items-center justify-between">
-                <span className="text-xs text-muted-foreground">{draft.length}/280 · 2 per day · 1 credit</span>
+                <span className="text-xs text-muted-foreground">{draft.length}/280 · 2 per day · free</span>
                 <button type="button" onClick={drop} className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground">Drop it in the sea</button>
               </div>
             </section>

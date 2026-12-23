@@ -9,13 +9,12 @@ import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { ListenerCard } from "@/components/site/ListenerCard";
 import { ChatDialog } from "@/components/site/ChatDialog";
-import { TopUpDialog } from "@/components/site/TopUpDialog";
 import {
   ChatIntro,
   ContactSection,
   Footer,
   HowItWorks,
-  Pricing,
+  FreeForever,
   TrustStrip,
 } from "@/components/site/Sections";
 import { FloatingChat } from "@/components/site/FloatingChat";
@@ -37,11 +36,9 @@ import { logEngagement } from "@/lib/engagement";
 import { playSfx } from "@/lib/sfx";
 import { awardXp } from "@/lib/gamification";
 import { listeners as fallbackListeners, type Listener } from "@/data/listeners";
-import { getMyAccount } from "@/lib/account.functions";
 import { endChat, startChat } from "@/lib/chat.functions";
 import { listPublicListeners } from "@/lib/listeners.functions";
 import { useAuth } from "@/hooks/useAuth";
-import { CreditCheckoutDialog } from "@/components/site/CreditCheckoutDialog";
 import { AdSenseSlot } from "@/components/site/AdSenseSlot";
 
 import { DirectAnswer, HomeFaq } from "@/components/site/HomeAnswers";
@@ -51,7 +48,6 @@ import { SosCard } from "@/components/site/SosCard";
 import { homeTitle, homeDescription, homeAnswers } from "@/data/home-answers";
 import { pageHead, jsonLd, faqSchema, websiteSchema } from "@/lib/seo";
 
-import type { CreditPackageKey } from "@/lib/credit-packages";
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { chat?: 1; partner?: string } => ({
@@ -70,17 +66,12 @@ function HomePage() {
   const navigate = useNavigate();
   const { chat: autoChat, partner: partnerParam } = Route.useSearch();
   const { user, loading: authLoading } = useAuth();
-  const fetchAccount = useServerFn(getMyAccount);
   const fetchListeners = useServerFn(listPublicListeners);
   const start = useServerFn(startChat);
   const stop = useServerFn(endChat);
 
   const [activeListener, setActiveListener] = useState<Listener | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
-  const [sessionMode, setSessionMode] = useState<"paid" | "free">("paid");
-  const [allowance, setAllowance] = useState(0);
-  const [topUpReason, setTopUpReason] = useState<"free_used" | "no_credit" | null>(null);
-  const [checkoutKey, setCheckoutKey] = useState<CreditPackageKey | null>(null);
   const [pending, setPending] = useState<Listener | null>(null);
   const [mood, setMood] = useState<MoodId | null>(null);
   const [depth, setDepth] = useState<DepthId | null>(null);
@@ -88,18 +79,10 @@ function HomePage() {
   const [quizFor, setQuizFor] = useState<string | null>(null);
   const [compliment, setCompliment] = useState<string | null>(null);
 
-  const account = useQuery({
-    queryKey: ["account"],
-    queryFn: () => fetchAccount(),
-    enabled: !!user,
-  });
   const publicListeners = useQuery({
     queryKey: ["public-listeners"],
     queryFn: () => fetchListeners(),
   });
-
-  const profile = account.data?.profile;
-  const totalCredits = (profile?.chat_credits ?? 0) + (profile?.free_credits ?? 0);
 
   const listenersOnline = useMemo(() => {
     const rowsByName = new Map((publicListeners.data ?? []).map((row) => [row.display_name, row]));
@@ -111,18 +94,6 @@ function HomePage() {
       return [{ ...listener, id: row.id, status: row.status === "offline" ? "online" : row.status }];
     });
   }, [publicListeners.data]);
-
-  useEffect(() => {
-    // low-balance nudge only when not already in a chat
-    if (!activeListener && totalCredits > 0 && totalCredits <= 2) {
-      toast.info("Your credit is low. Buy a bundle to keep chatting.", {
-        action: {
-          label: "Top up",
-          onClick: () => setTopUpReason("no_credit"),
-        },
-      });
-    }
-  }, [activeListener, totalCredits]);
 
   async function handleChat(listener: Listener) {
     if (!user) {
@@ -182,8 +153,6 @@ function HomePage() {
         setActiveListener(null);
         if (result.reason === "blocked") {
           toast.error("Your account is on hold.");
-        } else if (result.reason === "free_used" || result.reason === "no_credit") {
-          setTopUpReason(result.reason);
         } else {
           toast.error("No chat partner is available right now. Please try again in a moment.");
         }
@@ -194,8 +163,6 @@ function HomePage() {
       logEngagement("match_started", { mood, depth, sessionId: result.sessionId });
       setQuizFor(listener.displayName);
       setSessionId(result.sessionId);
-      setSessionMode(result.mode);
-      setAllowance(result.allowance);
     } catch {
       setSearching(false);
       setActiveListener(null);
@@ -203,7 +170,7 @@ function HomePage() {
     }
   }
 
-  async function handleChatEnd(reason: "user" | "out_of_credit" | "closed") {
+  async function handleChatEnd(_reason: "user" | "closed") {
     const partner = activeListener?.displayName ?? null;
     if (sessionId) {
       try {
@@ -215,9 +182,6 @@ function HomePage() {
     }
     setActiveListener(null);
     setSessionId(null);
-    if (reason === "out_of_credit") {
-      setTopUpReason("no_credit");
-    }
   }
 
   return (
@@ -248,11 +212,9 @@ function HomePage() {
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">{t("listeners.subtitle")}</p>
             </div>
-            {user && totalCredits > 0 ? (
-              <span className="shrink-0 rounded-full border border-border bg-card px-3 py-1 text-sm tabular-nums">
-                {totalCredits} credits
-              </span>
-            ) : null}
+            <span className="shrink-0 rounded-full border border-border bg-card px-3 py-1 text-sm">
+              100% free
+            </span>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -287,7 +249,7 @@ function HomePage() {
               <h2 className="font-display text-2xl font-semibold">Ready when you are</h2>
               <p className="mt-2 max-w-md text-sm text-muted-foreground">
                 One tap connects you with whoever is free right now. No profile to fill in, no
-                queue, and your first five messages cost nothing.
+                queue, and it is completely free.
               </p>
               <div className="mt-5">
                 <button
@@ -321,7 +283,7 @@ function HomePage() {
             </div>
           </div>
         </section>
-        <Pricing />
+        <FreeForever />
         <HomeFaq />
         <ContactSection />
       </main>
@@ -330,8 +292,6 @@ function HomePage() {
       <ChatDialog
         listener={activeListener}
         sessionId={searching || quizFor ? null : sessionId}
-        mode={sessionMode}
-        allowance={allowance}
         onEnd={handleChatEnd}
       />
 
@@ -371,14 +331,6 @@ function HomePage() {
         partnerName={compliment ?? ""}
         onClose={() => setCompliment(null)}
       />
-
-      <TopUpDialog
-        open={topUpReason !== null}
-        reason={topUpReason ?? "no_credit"}
-        onClose={() => setTopUpReason(null)}
-      />
-
-      <CreditCheckoutDialog packageKey={checkoutKey} onClose={() => setCheckoutKey(null)} />
 
       <FirstMatchBonus
         onStart={() =>

@@ -2,20 +2,6 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-/** The signed-in user's credit history (purchases, bonuses and spends). */
-export const getCreditHistory = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { data, error } = await context.supabase
-      .from("credit_transactions")
-      .select("id, created_at, kind, credits_delta, amount_cents, payment_source")
-      .eq("user_id", context.userId)
-      .order("created_at", { ascending: false })
-      .limit(100);
-    if (error) throw new Error("Could not load your credit history.");
-    return data ?? [];
-  });
-
 /**
  * Permanently deletes the caller's account and personal content (Google Play
  * account-deletion requirement). Team accounts are removed by an admin instead.

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/terms")({
   head: () => ({
     ...pageHead({
       title: "Terms of Service | Anontalk",
-      description: "Anontalk terms: who can join, accounts, how credits work, acceptable use and your consumer rights.",
+      description: "Anontalk terms: who can join, accounts, free use of the service, acceptable use and your consumer rights.",
       path: "/terms",
     }),
     scripts: [jsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Terms of Service", path: "/terms" }]))],
@@ -20,7 +20,7 @@ function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      summary="Anontalk is an 18+ peer conversation service run by Open Ear Collective, not professional advice or an emergency service. You get 5 free welcome credits, and every message you send costs 1 credit; partner replies are free. Be respectful, and know that chat partners use profile personas run by our team."
+      summary="Anontalk is an 18+ peer conversation service run by Open Ear Collective, not professional advice or an emergency service. Anontalk is free to use: there is nothing to buy and no limit on messages. Be respectful, and know that chat partners use profile personas run by our team."
       sections={[
         {
           id: "service",
@@ -43,13 +43,13 @@ function TermsPage() {
           ),
         },
         {
-          id: "credits",
-          title: "Credits, purchases and refunds",
+          id: "free",
+          title: "Anontalk is free",
           content: (
             <>
-              <p>New accounts receive 5 free welcome credits. One credit is used for each message you send: in 1-on-1 chat, Speed Chat, community posts and replies, dropping a bottle, opening a bottle and replying to a bottle. Partner replies are free.</p>
-              <p>Credits can be bought through the web checkout (Stripe) or, in the Android app, through Google Play. Bonus credits in a bundle are added together with the paid credits.</p>
-              <p>Used credits cannot be refunded, except where the law requires otherwise. Refunds or chargebacks may put your account on hold while we review it. Nothing in these terms limits your statutory consumer rights.</p>
+              <p>Anontalk is free to use. There are no credits, subscriptions or purchases, and there is no limit on the number of chat messages you send. This covers 1-on-1 chat, Speed Chat, the community, bottles, dilemmas and the wellness tools.</p>
+              <p>To keep the community friendly, a few features have daily or per-minute posting limits. We may change or end features, and we will not charge you for the service without telling you first and asking for your agreement.</p>
+              <p>Credits bought before the service became free are no longer needed. If you have a question about an earlier purchase, use the contact form. Nothing in these terms limits your statutory consumer rights.</p>
             </>
           ),
         },

@@ -15,7 +15,7 @@ import { Reveal } from "@/components/site/Reveal";
 
 const title = "Vent to Someone Anonymously — Anontalk";
 const description =
-  "Need to vent to someone anonymously? Pick an alias and type it out on Anontalk, with team-run profiles and labelled AI fallback. Text only, no real name, 5 free messages to start.";
+  "Need to vent to someone anonymously? Pick an alias and type it out on Anontalk, with team-run profiles and labelled AI fallback. Text only, no real name, 100% free.";
 const url = "https://anontalk.online/vent-anonymously";
 
 const faqs = [
@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: "Is venting online free?",
-    a: "Your first 5 messages are free. After that each message you send costs 1 credit, and every reply you receive is free. No subscription.",
+    a: "Yes. Anontalk is 100% free to use. There are no hidden costs, no message limits, and you never have to pay for anything.",
   },
   {
     q: "What can I vent about?",
@@ -86,14 +86,14 @@ const reasons = [
   {
     icon: Sparkles,
     title: "Try it free",
-    body: "Your first 5 messages cost nothing and you don't need a card. See if it helps before spending anything.",
+    body: "Anontalk is 100% free. No card, no message limits and nothing to pay, however long you need.",
   },
 ];
 
 const steps = [
   "Sign up with an alias. It takes about twenty seconds.",
   "Pick a chat partner who is online, or try Speed Chat.",
-  "Type it all out. Your first 5 messages are free.",
+  "Type it all out. It is 100% free.",
 ];
 
 function VentPage() {
@@ -163,7 +163,7 @@ function VentPage() {
           </ol>
           <div className="mt-8">
             <Button asChild size="lg">
-              <Link to="/auth">Claim your 5 free messages</Link>
+              <Link to="/auth">Start venting for free</Link>
             </Button>
           </div>
         </section>
@@ -195,7 +195,7 @@ function VentPage() {
               Get it off your chest tonight
             </h2>
             <ul className="mx-auto mt-6 grid max-w-md gap-2 text-left text-sm text-muted-foreground">
-              {["Anonymous alias", "5 free messages", "Replies are always free"].map((x) => (
+              {["Anonymous alias", "100% free", "No message limits"].map((x) => (
                 <li key={x} className="flex items-center gap-2">
                   <Check className="size-4 text-primary" /> {x}
                 </li>

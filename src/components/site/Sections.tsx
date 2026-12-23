@@ -9,8 +9,8 @@ import {
   MessageCircle,
   MessageSquareHeart,
   Quote,
-  Receipt,
-  Sparkles,
+  Gift,
+  Infinity as InfinityIcon,
   UserRound,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,20 +26,14 @@ import {
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { submitContactMessage } from "@/lib/contact.functions";
-import { creditPackages } from "@/data/listeners";
-import { BillingDescriptorNotice } from "@/components/site/BillingDescriptorNotice";
-import { useNavigate } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { useAuth } from "@/hooks/useAuth";
-import type { CreditPackageKey } from "@/lib/credit-packages";
-import { CreditCheckoutDialog } from "@/components/site/CreditCheckoutDialog";
 import { Reveal } from "@/components/site/Reveal";
 
 export function TrustStrip() {
   const { t } = useTranslation();
   const items = [
     { icon: EyeOff, title: t("trust.p1t"), body: t("trust.p1d") },
-    { icon: Receipt, title: t("trust.p2t"), body: t("trust.p2d") },
+    { icon: Gift, title: t("trust.p2t"), body: t("trust.p2d") },
     { icon: Heart, title: t("trust.p3t"), body: t("trust.p3d") },
     { icon: LogOut, title: t("trust.p4t"), body: t("trust.p4d") },
   ];
@@ -128,92 +122,36 @@ export function ChatIntro() {
   );
 }
 
-export function Pricing() {
+export function FreeForever() {
   const { t } = useTranslation();
-  const { session } = useAuth();
-  const navigate = useNavigate();
-  const [checkoutKey, setCheckoutKey] = useState<CreditPackageKey | null>(null);
-
-  const startCheckout = (key: CreditPackageKey) => {
-    if (!session) {
-      void navigate({ to: "/auth" });
-      return;
-    }
-    setCheckoutKey(key);
-  };
+  const points = [
+    { icon: InfinityIcon, title: t("free.point1t"), body: t("free.point1d") },
+    { icon: Gift, title: t("free.point2t"), body: t("free.point2d") },
+    { icon: BadgeCheck, title: t("free.point3t"), body: t("free.point3d") },
+  ];
 
   return (
-    <section id="pricing" className="mx-auto w-full max-w-6xl px-5 py-20">
+    <section id="free" className="mx-auto w-full max-w-6xl px-5 py-20">
       <Reveal>
         <h2 className="font-display text-3xl font-semibold tracking-tight md:text-4xl">
-          {t("pricing.title")}
+          {t("free.title")}
         </h2>
-        <p className="mt-3 max-w-xl text-muted-foreground">{t("pricing.subtitle")}</p>
-        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-          <li className="flex items-center gap-2">
-            <BadgeCheck className="size-4 text-primary" /> {t("pricing.never")}
-          </li>
-          <li className="flex items-center gap-2">
-            <Sparkles className="size-4 text-primary" /> {t("pricing.instant")}
-          </li>
-        </ul>
+        <p className="mt-3 max-w-xl text-muted-foreground">{t("free.subtitle")}</p>
       </Reveal>
-
-      <div className="mt-10 grid gap-5 lg:grid-cols-4">
-        {creditPackages.map((p) => {
-          const perCredit = p.priceEur / (p.credits + p.bonus);
-          const base = creditPackages[0];
-          const savePct = base
-            ? Math.round((1 - perCredit / (base.priceEur / (base.credits + base.bonus))) * 100)
-            : 0;
-          return (
-            <Reveal key={p.id}>
-              <div
-                className={`card-lift relative h-full rounded-3xl border bg-card p-6 ${
-                  p.popular ? "border-primary shadow-[var(--shadow-glow)]" : "border-border"
-                }`}
-              >
-                {p.popular ? (
-                  <span className="absolute -top-3 left-6 rounded-full bg-primary px-3 py-1 text-[11px] font-semibold text-primary-foreground">
-                    {t("pricing.popular")}
-                  </span>
-                ) : null}
-                <h3 className="font-display text-lg font-semibold">
-                  {t(`pricing.packages.${p.key}`)}
-                </h3>
-                <p className="mt-4 font-display text-4xl font-semibold">${p.priceEur.toFixed(2)}</p>
-                <p className="text-sm text-muted-foreground">
-                  {p.credits} {t("pricing.credits")}
-                  {p.bonus > 0 ? <span className="ml-1 font-semibold text-primary">+ {p.bonus} free</span> : null}
-                </p>
-                <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-                  <li className="flex items-center gap-2">
-                    <Check className="size-4 text-primary" />${perCredit.toFixed(2)}{" "}
-                    {t("pricing.perCredit")}
-                  </li>
-                  {savePct > 0 ? (
-                    <li className="flex items-center gap-2 text-primary">
-                      <Check className="size-4" />
-                      {t("pricing.save")} {savePct}%
-                    </li>
-                  ) : null}
-                </ul>
-                <Button
-                  className={`mt-6 w-full ${p.popular ? "glow-cta" : ""}`}
-                  variant={p.popular ? "default" : "outline"}
-                  onClick={() => startCheckout(p.key)}
-                >
-                  {t("pricing.buy")}
-                </Button>
-              </div>
-            </Reveal>
-          );
-        })}
+      <div className="mt-10 grid gap-5 md:grid-cols-3">
+        {points.map((point, i) => (
+          <Reveal key={point.title} delay={0.05 * i}>
+            <div className="card-lift h-full rounded-3xl border border-border bg-card p-6">
+              <point.icon className="size-5 text-primary" />
+              <h3 className="mt-4 font-display text-lg font-semibold">{point.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{point.body}</p>
+            </div>
+          </Reveal>
+        ))}
       </div>
-
-      <CreditCheckoutDialog packageKey={checkoutKey} onClose={() => setCheckoutKey(null)} />
-      <p className="mt-6 text-center text-xs text-muted-foreground">{t("pricing.secure")}</p>
-      <BillingDescriptorNotice className="mx-auto mt-6 max-w-xl justify-center text-center" />
+      <Button asChild className="glow-cta mt-8">
+        <a href="/#listeners">{t("free.cta")}</a>
+      </Button>
     </section>
   );
 }

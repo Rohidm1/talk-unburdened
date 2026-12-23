@@ -20,7 +20,7 @@ function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      summary="Open Ear Collective processes your information to run Anontalk, provide credits and conversations, and keep the community safe. You only need an email and a nickname. Chat messages are stored, are not end-to-end encrypted, and may be reviewed by our team for safety. Optional statistics and advertising cookies need your consent, and we never sell your data."
+      summary="Open Ear Collective processes your information to run Anontalk, provide conversations, and keep the community safe. You only need an email and a nickname. Chat messages are stored, are not end-to-end encrypted, and may be reviewed by our team for safety. Optional statistics and advertising cookies need your consent, and we never sell your data."
       sections={[
         {
           id: "controller",
@@ -39,7 +39,6 @@ function PrivacyPage() {
           content: (
             <ul>
               <li>Email address, chosen nickname (no real name is needed), password (stored hashed by our sign-in provider) and approximate signup country.</li>
-              <li>Credit balance and purchase history, including whether you paid by card (Stripe) or Google Play.</li>
               <li>Chat messages, Speed Chat messages, community topics, replies and votes, bottle messages, buddy notes, dilemma votes and arguments, reports and blocks, and support tickets.</li>
               <li>Reward records: daily fortune claims, Mood SOS completion days and invite referrals.</li>
               <li>Journal entries and mood check-ins in the Wellness toolkit stay in your browser only and are never sent to us.</li>
@@ -63,10 +62,10 @@ function PrivacyPage() {
           title: "Purposes and legal bases",
           content: (
             <ul>
-              <li>Contract: providing your account, conversations, purchases and credits.</li>
+              <li>Contract: providing your account and conversations.</li>
               <li>Legitimate interests: safety review, abuse prevention, security and reply-quality review.</li>
               <li>Consent: optional statistics and advertising cookies. You can withdraw consent at any time.</li>
-              <li>Legal obligation: keeping required tax and payment records.</li>
+              <li>Legal obligation: keeping required records of purchases made before Anontalk became free.</li>
             </ul>
           ),
         },
@@ -77,8 +76,7 @@ function PrivacyPage() {
             <>
               <ul>
                 <li>Lovable Cloud: hosting and database (EU/US).</li>
-                <li>Stripe: card payments.</li>
-                <li>Google: Google Play Billing for in-app purchases; and, only with your consent, Google AdSense advertising and Google Ads measurement (whether a visit from our ads led to a verified account; your account ID is sent so it is counted once). See <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener noreferrer">how Google uses this data</a>. You can withdraw consent any time on the <a href="/cookies">Cookie page</a>.</li>
+                <li>Google: only with your consent, Google AdSense advertising and Google Ads measurement (whether a visit from our ads led to a verified account; your account ID is sent so it is counted once). See <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener noreferrer">how Google uses this data</a>. You can withdraw consent any time on the <a href="/cookies">Cookie page</a>.</li>
                 <li>Weglot: page translation.</li>
               </ul>
               <p>Where personal data is transferred outside the EEA, we rely on Standard Contractual Clauses. We do not sell personal data.</p>
@@ -91,7 +89,7 @@ function PrivacyPage() {
           content: (
             <>
               <p>Your account and stored contributions are deleted when you use Account &gt; Delete account &amp; data. See our <a href="/delete-account">account deletion page</a>.</p>
-              <p>Payment records required by tax law are kept by our payment providers, typically for seven years in the Netherlands.</p>
+              <p>Anontalk is free and no longer takes payments. Records of purchases made before that, which tax law requires, are kept by the payment providers used at the time, typically for seven years in the Netherlands.</p>
             </>
           ),
         },

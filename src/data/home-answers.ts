@@ -1,7 +1,7 @@
 import type { Answer } from "@/lib/seo";
 
 export const homeTitle = "Anonymous Chat About Problems, Dilemmas & Message Bottles | Anontalk";
-export const homeDescription = "Talk under a nickname about personal problems, share online message bottles and explore dilemmas and blogs. Free to read; a verified account to take part.";
+export const homeDescription = "Talk under a nickname about personal problems, share online message bottles and explore dilemmas and blogs. 100% free, with no message limits.";
 export const directAnswer = "Anontalk is an online place to talk under a nickname about everyday worries, relationships, work and difficult choices. You can share stories through message bottles, pick a side in dilemmas and read inspiring blogs. Public blogs and dilemmas can be read without an account; chatting, voting and message bottles need a verified account.";
 export const homeAnswers: readonly Answer[] = [
   {
@@ -22,6 +22,10 @@ export const homeAnswers: readonly Answer[] = [
   },
   {
     question: "Do I need an account to take part?",
-    answer: "You don't need an account to read public blogs and dilemmas. Chatting, voting, replies and message bottles need an account with a nickname, email address and email verification. A new account gets five free sent chat messages; replies from chat partners are free.",
+    answer: "You don't need an account to read public blogs and dilemmas. Chatting, voting, replies and message bottles need an account with a nickname, email address and email verification. Everything is free: there are no message limits and nothing to pay.",
+  },
+  {
+    question: "Is anontalk.online really completely free?",
+    answer: "Yes, anontalk.online is 100% free to use. There are no hidden costs, no message limits, and you never have to pay for anything.",
   },
 ];

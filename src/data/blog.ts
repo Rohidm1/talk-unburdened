@@ -69,7 +69,7 @@ A notes app, a paper notebook, a letter you never send. It sounds too simple, bu
 A stranger has no history with you, no stake in the outcome, and no image of you to protect. That removes the two biggest brakes on honesty. You do not need them to fix anything — you need the thing out of your head and into a sentence, witnessed by one person who takes it seriously. That is the whole mechanism, and it works.
 
 ## How Anontalk fits in
-Anontalk is an anonymous text chat with friendly chat partners who are there to listen. You choose who to talk to, your first five messages are free, and after that you can buy message credits if you want to keep going. No real name, no photo, and you can leave whenever you like.`,
+Anontalk is an anonymous text chat with friendly chat partners who are there to listen. You choose who to talk to, it is completely free, with no limit on how many messages you send. No real name, no photo, and you can leave whenever you like.`,
   },
   {
     slug: "no-one-to-talk-to",
@@ -129,7 +129,7 @@ Once tonight is handled, the bigger question gets easier:
 - Keep practising honest sentences. People who say real things to strangers get noticeably better at saying them to people they know. Tonight's conversation is the rehearsal.
 
 ## How Anontalk works
-Anontalk is an anonymous text chat with friendly chat partners. You sign up with just an email and a nickname, with no real name and no photo. Your first five messages are free, and after that you can buy message credits if you want to keep chatting. You choose who to chat with, and you can leave whenever you like.`,
+Anontalk is an anonymous text chat with friendly chat partners. You sign up with just an email and a nickname, with no real name and no photo. It is completely free, with no limit on how many messages you send. You choose who to chat with, and you can leave whenever you like.`,
   },
   {
     slug: "omegle-alternative-that-is-not-a-lottery",

@@ -6,9 +6,9 @@
 Make it easy for anyone who has no one to talk to to be heard, without giving their real name. The focus is everyday mental wellbeing through kind, human conversation. Anontalk is run by Open Ear Collective and is for adults (18+).
 
 ## Public pages
-- [Home and FAQ](https://anontalk.online/): What Anontalk is, how chat works, pricing and frequently asked questions.
+- [Home and FAQ](https://anontalk.online/): What Anontalk is, how chat works, and frequently asked questions. The service is 100% free.
 - [Talk to strangers](https://anontalk.online/talk-to-strangers): Anonymous chat landing page.
-- [Vent anonymously](https://anontalk.online/vent-anonymously): Vent to someone anonymously, right now; how it works and 5 free messages.
+- [Vent anonymously](https://anontalk.online/vent-anonymously): Vent to someone anonymously, right now; how it works; 100% free.
 - [Blog](https://anontalk.online/blog): Practical articles, e.g. [I have no one to talk to](https://anontalk.online/blog/no-one-to-talk-to) and [Where can I vent anonymously?](https://anontalk.online/blog).
 - [Daily dilemma](https://anontalk.online/dilemma): Today's question and the public archive.
 - [Community](https://anontalk.online/community): Topic boards for peer discussion.
@@ -20,18 +20,17 @@ Make it easy for anyone who has no one to talk to to be heard, without giving th
 
 ## Policies
 - [Privacy Policy](https://anontalk.online/privacy): GDPR processing, retention and rights.
-- [Terms of Service](https://anontalk.online/terms): Credits, acceptable use and consumer rights.
+- [Terms of Service](https://anontalk.online/terms): Free use of the service, acceptable use and consumer rights.
 - [Cookie & Data Statement](https://anontalk.online/cookies): Consent-based statistics and ads.
 - [Community Guidelines](https://anontalk.online/guidelines): Code of conduct.
 - [Delete account & data](https://anontalk.online/delete-account): How to remove an account.
 
 ## Facts
 - Accounts need an email, a nickname and a password; no real name.
-- New accounts get 5 free credits. 1 credit = 1 sent message across chat, Speed Chat, community posts and replies, and dropping, opening or replying to bottles. Chat partner replies are free.
-- Credits are sold in bundles (with bonus credits) via web checkout (card, iDEAL) or Google Play in the Android app. No subscription.
+- Anontalk is 100% free. There are no credits, no subscriptions, no purchases and no limit on chat messages. This covers 1-on-1 chat, Speed Chat, the community, bottles, dilemmas and wellness tools.
 - Chat partners use profile personas; available team members have priority, with clearly labelled AI fallback when none can handle the chat.
 - Messages are stored for safety review and are not end-to-end encrypted. Contact details are masked automatically.
-- Daily wellness fortune: 1 bonus credit per day. Invite a friend: 5 bonus credits each. Mood SOS streaks: 2 credits at 3 days, 5 at 7 days.
+- Daily wellness fortune, invite-a-friend links and Mood SOS calm streaks are included for free.
 - Not an emergency service. In danger, call 112 or the local emergency number.
 
 ## Best suited for

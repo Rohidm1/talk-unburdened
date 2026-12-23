@@ -1,79 +1,18 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Bell, History, Smartphone, Trash2, Vibrate } from "lucide-react";
+import { Bell, Smartphone, Trash2, Vibrate } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { deleteMyAccount, getCreditHistory } from "@/lib/privacy.functions";
+import { deleteMyAccount } from "@/lib/privacy.functions";
 import { enableNotifications, haptic, hapticsEnabled, notificationsSupported, setHapticsEnabled } from "@/lib/native";
 import { isMuted, setMuted } from "@/lib/sfx";
 import { getAlertPrefs, setAlertPref, type AlertKind } from "@/lib/prefs";
-
-const KIND_LABELS: Record<string, string> = {
-  purchase: "Credits bought",
-  signup_bonus: "Welcome bonus",
-  chat_message: "Chat message",
-  chat_usage: "Chat message",
-  message: "Chat message",
-  speed_message: "Speed Chat message",
-  community_post: "Community post",
-  community_reply: "Community reply",
-  bottle_drop: "Bottle dropped",
-  bottle_open: "Bottle opened",
-  bottle_reply: "Bottle reply",
-  refund: "Refund",
-  daily_fortune: "Daily fortune bonus",
-  sos_streak: "Calm streak reward",
-  referral_bonus: "Invite bonus",
-  chargeback: "Chargeback",
-};
-
-function kindLabel(kind: string) {
-  const free = kind.startsWith("free_");
-  const base = KIND_LABELS[free ? kind.slice(5) : kind] ?? kind.replace(/_/g, " ");
-  return free ? `${base} (free credit)` : base;
-}
-
-export function CreditHistory() {
-  const fetchHistory = useServerFn(getCreditHistory);
-  const history = useQuery({ queryKey: ["credit-history"], queryFn: () => fetchHistory() });
-
-  return (
-    <section aria-labelledby="history-title" className="mt-8 rounded-3xl border border-border bg-card p-6">
-      <div className="flex items-center gap-2">
-        <History className="size-5 text-primary" aria-hidden />
-        <h2 id="history-title" className="font-display text-lg font-semibold">Credit history</h2>
-      </div>
-      {history.data && history.data.length > 0 ? (
-        <ul className="mt-4 max-h-80 divide-y divide-border overflow-y-auto">
-          {history.data.map((t) => (
-            <li key={t.id} className="flex items-center justify-between gap-3 py-3 text-sm">
-              <span>
-                <span className="block">{kindLabel(t.kind)}</span>
-                <span className="block text-xs text-muted-foreground">
-                  {new Date(t.created_at).toLocaleString("en-GB")}
-                  {t.payment_source ? ` · ${t.payment_source === "google_play" ? "Google Play" : "Web checkout"}` : ""}
-                  {t.amount_cents > 0 ? ` · $${(t.amount_cents / 100).toFixed(2)}` : ""}
-                </span>
-              </span>
-              <span className={`tabular-nums font-semibold ${t.credits_delta > 0 ? "text-primary" : "text-muted-foreground"}`}>
-                {t.credits_delta > 0 ? "+" : ""}
-                {t.credits_delta}
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-4 text-sm text-muted-foreground">{history.isLoading ? "Loading…" : "No credit activity yet."}</p>
-      )}
-    </section>
-  );
-}
 
 export function AppSettings() {
   const [notif, setNotif] = useState<NotificationPermission | "unsupported">("default");
@@ -161,7 +100,7 @@ export function DeleteAccount() {
         <h2 id="delete-title" className="font-display text-lg font-semibold">Delete account & data</h2>
       </div>
       <p className="mt-2 text-sm text-muted-foreground">
-        This permanently removes your account, credits, chats, posts, bottles and votes. It cannot be undone and remaining credits are lost.{" "}
+        This permanently removes your account, chats, posts, bottles and votes. It cannot be undone.{" "}
         <a href="/delete-account" className="text-primary underline underline-offset-4">What gets deleted</a>
       </p>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end">

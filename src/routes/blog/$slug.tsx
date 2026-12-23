@@ -72,7 +72,7 @@ function Body({ body }: { body: string }) {
               className="flex flex-col items-start gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:flex-row sm:items-center sm:justify-between"
             >
               <p className="text-sm text-foreground">
-                Want to say it to someone right now? Your first 5 messages are free.
+                Want to say it to someone right now? It is completely free.
               </p>
               <Link
                 to="/"
@@ -153,7 +153,7 @@ function BlogPostPage() {
         <div className="mt-14 rounded-3xl border border-primary/30 bg-primary/5 p-7 text-center">
           <h2 className="font-display text-xl font-semibold">Want to talk it through?</h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-            Anonymous, judgment-free chat. First 5 messages on us.
+            Anonymous, judgment-free chat. 100% free.
           </p>
           <Link
             to="/"

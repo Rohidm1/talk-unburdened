@@ -16,22 +16,17 @@ import { isMuted, playSfx, setMuted } from "@/lib/sfx";
 import { addChatSeconds, awardXp, completeQuest } from "@/lib/gamification";
 import { logEngagement } from "@/lib/engagement";
 import type { Listener } from "@/data/listeners";
-import { TopUpDialog } from "@/components/site/TopUpDialog";
 import { requestAiReply } from "@/lib/ai-fallback.functions";
 import { en } from "@/locales/en";
 
 export function ChatDialog({
   listener,
   sessionId,
-  mode,
-  allowance,
   onEnd,
 }: {
   listener: Listener | null;
   sessionId: string | null;
-  mode: "paid" | "free";
-  allowance: number;
-  onEnd: (reason: "user" | "out_of_credit" | "closed") => void;
+  onEnd: (reason: "user" | "closed") => void;
 }) {
   const beat = useServerFn(chatHeartbeat);
   const send = useServerFn(sendChatMessage);
@@ -42,15 +37,12 @@ export function ChatDialog({
   const [answered, setAnswered] = useState(false);
   const [connected, setConnected] = useState(false);
   const [userSpoke, setUserSpoke] = useState(false);
-  const [remaining, setRemaining] = useState(allowance);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const [partnerTyping, setPartnerTyping] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [muted, setMutedState] = useState(false);
   const [sent, setSent] = useState(0);
-  const [paywall, setPaywall] = useState(false);
-  const exhausted = useRef(false);
   const turnRef = useRef(0);
   const bottomRef = useRef<HTMLDivElement>(null);
   const open = !!listener && !!sessionId;
@@ -70,15 +62,12 @@ export function ChatDialog({
   useEffect(() => {
     if (!open) return;
     setAnswered(false);
-    setRemaining(allowance);
     setPartnerTyping(false);
     setNotice(null);
     setConnected(false);
     setUserSpoke(false);
-    exhausted.current = false;
-    setPaywall(false);
     turnRef.current += 1;
-  }, [sessionId, open, allowance]);
+  }, [sessionId, open]);
 
   // Phase 1 → Phase 2: a short, natural connecting beat before the chat opens up.
   useEffect(() => {
@@ -96,9 +85,7 @@ export function ChatDialog({
         const status = await beat({ data: { sessionId } });
         if (stop) return;
         setAnswered(status.answered);
-        setRemaining(status.remaining);
         if (status.status === "missing" || status.status === "ended") onEnd("closed");
-        else if (status.shouldEnd && !exhausted.current) { exhausted.current = true; setPaywall(true); }
       } catch {
         /* a dropped beat is retried on the next interval */
       }
@@ -176,7 +163,7 @@ export function ChatDialog({
 
   const submit = async () => {
     const body = draft.trim();
-    if (!body || !sessionId || sending || remaining <= 0) return;
+    if (!body || !sessionId || sending) return;
     if (!(await confirmSafeToSend(body))) return;
     setSending(true);
     setDraft("");
@@ -186,12 +173,7 @@ export function ChatDialog({
       const result = await send({ data: { sessionId, body } });
       if (!result.ok) {
         setDraft(body);
-        if (result.reason === "no_credit") {
-          toast.error("You're out of credits. Top up to keep chatting.");
-          setRemaining(0);
-          exhausted.current = true;
-          setPaywall(true);
-        } else if (result.reason === "closed") {
+        if (result.reason === "closed") {
           toast.error("This chat has ended.");
           onEnd("closed");
         } else {
@@ -200,10 +182,6 @@ export function ChatDialog({
         return;
       }
       await messages.refetch();
-      if (typeof result.remaining === "number") {
-        setRemaining(result.remaining);
-        if (result.remaining <= 0) { exhausted.current = true; setPaywall(true); }
-      }
       setNotice(null);
       setSent((n) => {
         const next = n + 1;
@@ -281,9 +259,6 @@ export function ChatDialog({
               >
                 {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
               </button>
-              <span className="text-sm font-normal tabular-nums text-muted-foreground">
-                {mode === "free" ? "Free messages" : "Credits left"}: {remaining}
-              </span>
             </span>
           </DialogTitle>
         </DialogHeader>
@@ -343,8 +318,8 @@ export function ChatDialog({
           <Input
             value={draft}
             maxLength={2000}
-            disabled={sending || remaining <= 0}
-            placeholder={remaining <= 0 ? "Out of credits" : "Type your message…"}
+            disabled={sending}
+            placeholder="Type your message…"
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {
@@ -355,7 +330,7 @@ export function ChatDialog({
           />
           <Button
             size="icon"
-            disabled={sending || !draft.trim() || remaining <= 0}
+            disabled={sending || !draft.trim()}
             onClick={() => void submit()}
           >
             <SendHorizonal className="size-4" />
@@ -364,13 +339,8 @@ export function ChatDialog({
             End
           </Button>
         </div>
-        {remaining <= 0 ? <Button variant="outline" className="m-4 mt-0" onClick={() => setPaywall(true)}>Buy credits to continue</Button> : null}
       </DialogContent>
     </Dialog>
-    <TopUpDialog open={paywall} partnerName={listener?.displayName} reason={mode === "free" ? "free_used" : "no_credit"} onClose={() => setPaywall(false)} onPurchased={() => {
-      if (!sessionId) return;
-      void beat({ data: { sessionId } }).then((status) => { setRemaining(status.remaining); exhausted.current = status.remaining <= 0; });
-    }} />
     </>
   );
 }

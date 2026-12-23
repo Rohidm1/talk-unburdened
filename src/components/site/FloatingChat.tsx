@@ -59,7 +59,7 @@ export function FloatingChat({ onStart }: { onStart?: () => void }) {
           </button>
           <p className="font-medium">Someone's free to chat right now.</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Your first 5 messages are on us. No name, no card.
+            Completely free. No name, no card.
           </p>
         </div>
       ) : null}
@@ -85,7 +85,7 @@ export function FloatingChat({ onStart }: { onStart?: () => void }) {
           <span className="flex flex-col items-start leading-tight">
             <span>Start chatting free</span>
             <span className="text-[11px] font-normal opacity-80 tabular-nums">
-              First 5 messages free
+              100% free, no limits
             </span>
           </span>
         </button>

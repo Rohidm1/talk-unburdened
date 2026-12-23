@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ArrowBigDown, ArrowBigUp, Ban, MessageSquarePlus } from "lucide-react";
-import { haptic, isNoCreditError, openPaywall } from "@/lib/native";
+import { haptic } from "@/lib/native";
 import { confirmSafeToSend } from "@/lib/safety";
 import { markSeen } from "@/hooks/useBadges";
 import { ReportButton } from "@/components/site/ReportDialog";
@@ -58,10 +58,6 @@ function timeAgo(iso: string) {
 }
 
 function postError(message: string) {
-  if (isNoCreditError(message)) {
-    openPaywall();
-    return;
-  }
   toast.error(message.includes("toxic") ? "That breaks our community rules." : message.includes("slow_down") ? "Slow down a little and try again in a minute." : "Could not post.");
 }
 
@@ -103,7 +99,7 @@ function NewTopic({ topic }: { topic: TopicId }) {
       <input value={title} onChange={(e) => setTitle(e.target.value.slice(0, 120))} placeholder="Topic title or question" aria-label="Topic title" className="min-h-12 rounded-xl border border-input bg-background/50 px-3 text-sm font-semibold" />
       <textarea value={text} onChange={(e) => setText(e.target.value.slice(0, 1000))} rows={3} placeholder="Tell people a bit more…" aria-label="Topic description" className="rounded-xl border border-input bg-background/50 p-3 text-sm" />
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs text-muted-foreground">1 credit to publish</span>
+        <span className="text-xs text-muted-foreground">Free to publish</span>
         <button type="submit" disabled={busy} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground disabled:opacity-60">
           <MessageSquarePlus className="size-4" /> Publish topic
         </button>
@@ -130,7 +126,7 @@ function ReplyComposer({ topic, parentId, onDone }: { topic: TopicId; parentId: 
   }
   return (
     <form onSubmit={(e) => { e.preventDefault(); void submit(); }} className="flex gap-2">
-      <input value={text} onChange={(e) => setText(e.target.value.slice(0, 1000))} placeholder="Write a reply… (1 credit)" className="min-h-12 flex-1 rounded-xl border border-input bg-background/50 px-3 text-sm" />
+      <input value={text} onChange={(e) => setText(e.target.value.slice(0, 1000))} placeholder="Write a reply…" className="min-h-12 flex-1 rounded-xl border border-input bg-background/50 px-3 text-sm" />
       <button type="submit" className="min-h-12 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground">Reply</button>
     </form>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { alertUser, haptic, isNoCreditError, openPaywall } from "@/lib/native";
+import { alertUser, haptic } from "@/lib/native";
 import { Flag, Send, Users } from "lucide-react";
 import { confirmSafeToSend } from "@/lib/safety";
 import { openReport } from "@/components/site/ReportDialog";
@@ -185,11 +185,6 @@ function SpeedChatPage() {
     setText("");
     const { error } = await supabase.rpc("speed_send", { _match_id: match.id, _body: body });
     if (error) {
-      if (isNoCreditError(error.message)) {
-        setText(body);
-        openPaywall();
-        return;
-      }
       toast.error(errText(error.message));
       return;
     }
@@ -270,7 +265,7 @@ function SpeedChatPage() {
             >
               {state === "ended" ? "Find someone new" : "Find a stranger"}
             </button>
-            <p className="mt-3 text-xs text-muted-foreground">3 speed-chats per day · 1 credit per message you send</p>
+            <p className="mt-3 text-xs text-muted-foreground">3 speed-chats per day · completely free</p>
             <label className="mt-3 inline-flex min-h-10 items-center gap-2 text-xs text-muted-foreground">
               <input type="checkbox" checked={autoRotate} onChange={(e) => setAutoRotate(e.target.checked)} className="size-4 accent-[var(--primary)]" />
               Automatically find the next person when time's up

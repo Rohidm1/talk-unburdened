@@ -22,7 +22,7 @@ import { Reveal } from "@/components/site/Reveal";
 
 const title = "Talk to Strangers Online — Anonymous Chat";
 const description =
-  "Chat with strangers anonymously, text only. Pick an alias, get 5 free messages, then 1 credit per message. No video, no real names, no waiting room.";
+  "Chat with strangers anonymously, text only. Pick an alias and start typing. 100% free with no message limits. No video, no real names, no waiting room.";
 const url = "https://anontalk.online/talk-to-strangers";
 
 const faqs = [
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "Is it free to talk to strangers here?",
-    a: "You get 5 free messages when you sign up. After that each message you send costs 1 credit, and replies you receive are always free.",
+    a: "Yes. Anontalk is 100% free to use. There are no hidden costs, no message limits, and you never have to pay for anything.",
   },
   {
     q: "Can I talk about anything?",
@@ -82,13 +82,13 @@ const facts = [
   },
   {
     icon: Sparkles,
-    title: "5 free messages to start",
-    body: "Sign up and you can send 5 messages straight away. No card needed to see whether it feels right.",
+    title: "100% free",
+    body: "Sign up and start typing straight away. No card, no credits and nothing to buy, ever.",
   },
   {
     icon: Zap,
-    title: "1 credit per message",
-    body: "After the free ones, each message you send costs 1 credit. Every reply you get back is free. No subscription, no monthly fee.",
+    title: "No message limits",
+    body: "Send as many messages as you like and stay as long as you need. Nothing runs out.",
   },
   {
     icon: ShieldCheck,
@@ -100,7 +100,7 @@ const facts = [
 const steps = [
   "Create an account with an alias — it takes about twenty seconds.",
   "Pick someone who is online right now from the chat partners on the home page.",
-  "Start typing. Your first 5 messages are on us.",
+  "Start typing. It is 100% free.",
 ];
 
 function TalkToStrangersPage() {
@@ -170,7 +170,7 @@ function TalkToStrangersPage() {
           </ol>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link to="/auth">Claim your 5 free messages</Link>
+              <Link to="/auth">Start chatting for free</Link>
             </Button>
           </div>
         </section>
@@ -205,7 +205,7 @@ function TalkToStrangersPage() {
               No waiting room, no forms, no explaining yourself twice.
             </p>
             <ul className="mx-auto mt-6 grid max-w-md gap-2 text-left text-sm text-muted-foreground">
-              {["Anonymous alias", "5 free messages", "1 credit per message you send"].map((x) => (
+              {["Anonymous alias", "100% free", "No message limits"].map((x) => (
                 <li key={x} className="flex items-center gap-2">
                   <Check className="size-4 text-primary" /> {x}
                 </li>

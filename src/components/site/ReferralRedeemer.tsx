@@ -6,7 +6,7 @@ import { Celebration } from "@/components/site/Celebration";
 
 export const REF_KEY = "at.ref";
 
-/** After an invited friend signs in, redeem their invite once (5 credits each). */
+/** After an invited friend signs in, record their invite once. */
 export function ReferralRedeemer() {
   const { user } = useAuth();
   const qc = useQueryClient();
@@ -21,8 +21,7 @@ export function ReferralRedeemer() {
       if (data === "unverified") return; // try again once the email is confirmed
       window.localStorage.removeItem(REF_KEY);
       if (data === "ok") {
-        setMsg("Welcome gift: +5 bonus credits from your friend's invite 💛");
-        void qc.invalidateQueries({ queryKey: ["account"] });
+        setMsg("Welcome! Your friend's invite brought you here 💛");
       }
     });
   }, [user, qc]);

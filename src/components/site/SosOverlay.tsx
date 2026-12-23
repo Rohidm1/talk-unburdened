@@ -77,8 +77,7 @@ export function SosOverlay() {
           const row = (data as { streak: number; reward: number }[] | null)?.[0];
           if (!row) return;
           if (row.reward > 0) {
-            setCelebrate(`${row.streak}-day calm streak! +${row.reward} bonus credits 💛`);
-            void qc.invalidateQueries({ queryKey: ["account"] });
+            setCelebrate(`${row.streak}-day calm streak! 💛`);
           } else if (row.streak > 1) toast.success(`${row.streak}-day calm streak. Keep it going.`);
         });
       }
@@ -125,7 +124,7 @@ export function SosOverlay() {
               <button type="button" onClick={() => { setT(0); setDone(false); }} className="min-h-12 rounded-full border border-border px-5 text-sm">Another minute</button>
               <a href="/?chat=1" onClick={() => setOpen(false)} className="inline-flex min-h-12 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground">Talk to someone</a>
             </div>
-            {!user ? <p className="mt-4 text-xs text-muted-foreground">Sign in to build a calm streak — 3 days earns 2 bonus credits, 7 days earns 5.</p> : null}
+            {!user ? <p className="mt-4 text-xs text-muted-foreground">Sign in to build a calm streak, one day at a time.</p> : null}
           </div>
         )}
       </div>

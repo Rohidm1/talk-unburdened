@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { hasVerifiedEmail, registrationSchema } from "./account-access";
-import { FREE_TRIAL_MESSAGES } from "./credit-packages";
 
 describe("customer registration rules", () => {
   it("requires at least eight password characters", () => {
@@ -18,8 +17,5 @@ describe("customer registration rules", () => {
     expect(hasVerifiedEmail({ email_confirmed_at: null })).toBe(false);
     expect(hasVerifiedEmail({ email_confirmed_at: "2026-10-25", is_anonymous: true })).toBe(false);
     expect(hasVerifiedEmail({ email_confirmed_at: "2026-10-25" })).toBe(true);
-  });
-  it("grants five initial free sent messages", () => {
-    expect(FREE_TRIAL_MESSAGES).toBe(5);
   });
 });

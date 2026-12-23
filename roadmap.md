@@ -10,8 +10,6 @@
 - [x] SEO/AEO: public dilemma detail pages and dynamic sitemap coverage
 - [x] SEO/AEO: crawler privacy rules, semantic audit and end-to-end checks
 - [ ] Uploaded brief: email-only signup, nickname and 8-character password, mandatory verification
-- [ ] Uploaded brief: audit durable five-message quota and protect credit/usage writes
-- [ ] Uploaded brief: exact-price package paywall and verified Stripe fulfillment
 - [ ] Uploaded brief: tests and end-to-end audit
 - [x] 1. Analytics reset (admin metrics baseline from 2026-09-04; visit/engagement logs cleared)
 - [x] 2. SEO overhaul (titles, descriptions, OG/Twitter, canonical, noindex on private routes, alt text)
@@ -49,3 +47,4 @@
 - [x] Evening OLED theme, alert preferences, wellness reminders, offline screen + network toasts, holiday themes, self-healing error boundaries
 - [ ] Extra server-side rate limits beyond existing per-account limits — waiting on user OK (no standard rate-limit tool; would be custom)
 - [ ] Buddies from Full Chat — not applicable (Full Chat partners are team members, not users); confirm with user
+- [x] Platform made 100% free: unlimited messages, checkout/credits/paywall removed, all copy and FAQ updated; verified 7 chat messages plus a labelled AI reply with a test account. Goes live on next publish.

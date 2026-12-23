@@ -2,7 +2,6 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { NOTE_CATEGORIES } from "@/lib/portal-rules";
-import { FREE_TRIAL_MESSAGES, LOW_BALANCE_WARNING_CREDITS } from "@/lib/credit-packages";
 
 const sessionInput = (input: unknown) => z.object({ sessionId: z.string().uuid() }).parse(input);
 
@@ -17,24 +16,18 @@ export const startChat = createServerFn({ method: "POST" })
 
     await supabaseAdmin.rpc("expire_stale_chats");
 
-    const deny = (reason: "blocked" | "no_credit" | "free_used" | "busy") =>
-      ({ ok: false as const, reason, sessionId: null, allowance: 0, mode: "paid" }) as const;
+    const deny = (reason: "blocked" | "busy") =>
+      ({ ok: false as const, reason, sessionId: null }) as const;
 
+    // Chatting is free and unlimited; only accounts on hold are refused.
     const { data: profile } = await supabaseAdmin
       .from("profiles")
-      .select("chat_credits, free_credits, is_blocked")
+      .select("is_blocked")
       .eq("id", userId)
       .maybeSingle();
 
-    if (!profile) return deny("no_credit");
+    if (!profile) return deny("busy");
     if (profile.is_blocked) return deny("blocked");
-
-    const mode: "paid" | "free" = profile.chat_credits > 0 ? "paid" : "free";
-    const allowance =
-      mode === "free"
-        ? Math.min(profile.free_credits, FREE_TRIAL_MESSAGES)
-        : profile.chat_credits + profile.free_credits;
-    if (allowance <= 0) return deny(mode === "free" ? "free_used" : "no_credit");
 
     // Only chat partners that are currently shown on the site can be chosen.
     const { data: listener } = await supabaseAdmin
@@ -55,7 +48,7 @@ export const startChat = createServerFn({ method: "POST" })
         client_id: userId,
         listener_id: data.listenerId,
         agent_user_id: agentId ?? null,
-        mode,
+        mode: "free",
         status: agentId ? "ringing" : "queued",
       })
       .select("id")
@@ -78,8 +71,6 @@ export const startChat = createServerFn({ method: "POST" })
       ok: true as const,
       reason: null,
       sessionId: session.id,
-      allowance,
-      mode,
     };
   });
 
@@ -89,7 +80,7 @@ export const endChat = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { loadClientChat, logChatEvent, supabaseAdmin } = await import("@/lib/chat.server");
     const session = await loadClientChat(data.sessionId, context.userId);
-    if (!session) return { billed: 0, freeLeft: 0, paidLeft: 0 };
+    if (!session) return { ended: false };
 
     const { error } = await supabaseAdmin
       .from("chat_sessions")
@@ -101,20 +92,10 @@ export const endChat = createServerFn({ method: "POST" })
     await logChatEvent(data.sessionId, "ended", "client", "Conversation ended by client");
     await supabaseAdmin.rpc("sync_listener_status", { _listener_id: session.listener_id ?? "" });
 
-    const { data: profile } = await supabaseAdmin
-      .from("profiles")
-      .select("chat_credits, free_credits")
-      .eq("id", context.userId)
-      .maybeSingle();
-
-    return {
-      billed: 0,
-      freeLeft: profile?.free_credits ?? 0,
-      paidLeft: profile?.chat_credits ?? 0,
-    };
+    return { ended: true };
   });
 
-/** Keeps the session alive and reports remaining credit. */
+/** Keeps the session alive and reports whether a team member answered. */
 export const chatHeartbeat = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(sessionInput)
@@ -123,13 +104,7 @@ export const chatHeartbeat = createServerFn({ method: "POST" })
     const { loadClientChat, supabaseAdmin } = await import("@/lib/chat.server");
     const session = await loadClientChat(data.sessionId, userId);
 
-    const dead = (status: string) => ({
-      allowance: 0,
-      remaining: 0,
-      shouldEnd: true,
-      answered: false,
-      status,
-    });
+    const dead = (status: string) => ({ answered: false, status });
 
     if (!session) return dead("missing");
     if (session.ended_at) return dead(session.status ?? "ended");
@@ -139,19 +114,7 @@ export const chatHeartbeat = createServerFn({ method: "POST" })
       .update({ last_heartbeat_at: new Date().toISOString() })
       .eq("id", session.id);
 
-    const { data: profile } = await supabaseAdmin
-      .from("profiles")
-      .select("chat_credits, free_credits")
-      .eq("id", userId)
-      .maybeSingle();
-
-    const total = (profile?.chat_credits ?? 0) + (profile?.free_credits ?? 0);
-    const remaining = session.answered_at ? total : Math.max(total, 0);
-
     return {
-      allowance: total,
-      remaining,
-      shouldEnd: remaining <= 0,
       answered: !!session.answered_at,
       status: session.status ?? "ringing",
     };
@@ -196,7 +159,7 @@ export const sendChatMessage = createServerFn({ method: "POST" })
       _body: data.body,
     });
     if (error) throw new Error(error.message);
-    const result = z.object({ ok: z.boolean(), reason: z.string().nullable(), remaining: z.number().optional() }).parse(outcome);
+    const result = z.object({ ok: z.boolean(), reason: z.string().nullable() }).parse(outcome);
     if (!result.ok) return { ok: false as const, reason: result.reason };
 
     // A customer reply is the strongest retention signal for the previous turn.
@@ -205,7 +168,7 @@ export const sendChatMessage = createServerFn({ method: "POST" })
       await markUserReplied(data.sessionId, context.userId);
     }
 
-    return { ok: true as const, reason: null, remaining: result.remaining };
+    return { ok: true as const, reason: null };
   });
 
 export const listChatMessages = createServerFn({ method: "POST" })
@@ -675,16 +638,4 @@ export const getChatClientStats = createServerFn({ method: "POST" })
       avgClientReplySeconds: avgReplySeconds("client"),
       notes: (allNotes ?? []).map((n) => ({ body: n.body, createdAt: n.created_at })),
     };
-  });
-
-export const lowBalanceCheck = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { data: profile } = await context.supabase
-      .from("profiles")
-      .select("chat_credits, free_credits")
-      .eq("id", context.userId)
-      .maybeSingle();
-    const total = (profile?.chat_credits ?? 0) + (profile?.free_credits ?? 0);
-    return { low: total <= LOW_BALANCE_WARNING_CREDITS, total };
   });

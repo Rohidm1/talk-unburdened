@@ -9,7 +9,7 @@ import { fortuneText, wingLevel, WING_LEVELS } from "@/lib/wings";
 import { haptic } from "@/lib/native";
 import { Celebration } from "@/components/site/Celebration";
 
-/** Daily login reward: open a fortune bottle for a quote + 1 bonus credit. */
+/** Daily login reward: open a fortune bottle for a quote. */
 export function DailyFortune({ compact = false }: { compact?: boolean }) {
   const { user } = useAuth();
   const qc = useQueryClient();
@@ -36,8 +36,7 @@ export function DailyFortune({ compact = false }: { compact?: boolean }) {
     if (!row) return;
     void qc.invalidateQueries({ queryKey: ["fortune"] });
     if (row.granted) {
-      setCelebrate("+1 bonus credit — have a gentle day 💛");
-      void qc.invalidateQueries({ queryKey: ["account"] });
+      setCelebrate("Have a gentle day 💛");
     }
   };
 
@@ -49,7 +48,7 @@ export function DailyFortune({ compact = false }: { compact?: boolean }) {
       <h2 id="fortune-title" className="font-display text-lg font-semibold">Daily wellness fortune</h2>
       {!user ? (
         <p className="mt-2 text-sm text-muted-foreground">
-          <Link to="/auth" className="text-primary underline">Sign in</Link> to open a fortune bottle every day — each one comes with 1 bonus credit.
+          <Link to="/auth" className="text-primary underline">Sign in</Link> to open a fortune bottle with a new thought every day.
         </p>
       ) : quote === null || quote === undefined ? (
         <div className="mt-3 flex items-center gap-4">
@@ -59,7 +58,7 @@ export function DailyFortune({ compact = false }: { compact?: boolean }) {
           <div>
             <p className="text-sm">Today's bottle is waiting.</p>
             <button type="button" onClick={() => void open()} disabled={opening || claim.isLoading} className="mt-2 min-h-12 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground">
-              {opening ? "Opening…" : "Open (+1 credit)"}
+              {opening ? "Opening…" : "Open today's bottle"}
             </button>
           </div>
         </div>
@@ -114,7 +113,7 @@ export function WingsCard() {
   );
 }
 
-/** Invite-a-friend card: 5 bonus credits for both. */
+/** Invite-a-friend card. */
 export function InviteCard({ code }: { code: string | null | undefined }) {
   const [url, setUrl] = useState("");
   const referrals = useQuery({
@@ -131,7 +130,7 @@ export function InviteCard({ code }: { code: string | null | undefined }) {
 
   const share = async () => {
     haptic(10);
-    const text = "I use Anontalk to talk things through anonymously. Join with my link and we both get 5 free credits:";
+    const text = "I use Anontalk to talk things through anonymously. It is completely free. Join with my link:";
     if (navigator.share) {
       await navigator.share({ title: "Anontalk", text, url }).catch(() => undefined);
     } else {
@@ -143,7 +142,7 @@ export function InviteCard({ code }: { code: string | null | undefined }) {
   return (
     <section className="rounded-3xl border border-border bg-card p-6" aria-labelledby="invite-title">
       <h2 id="invite-title" className="flex items-center gap-2 font-display text-lg font-semibold"><Gift className="size-5 text-primary" /> Invite a friend</h2>
-      <p className="mt-2 text-sm text-muted-foreground">When a friend signs up with your link and confirms their email, you <strong>both</strong> get 5 bonus credits.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Know someone who could use a place to talk? Share your link. Anontalk is free for them too.</p>
       <div className="mt-4 flex gap-2">
         <input readOnly value={url} aria-label="Your invite link" className="min-h-12 flex-1 rounded-xl border border-input bg-background/50 px-3 text-sm" />
         <button type="button" aria-label="Copy invite link" onClick={() => void navigator.clipboard.writeText(url).then(() => toast.success("Link copied."))} className="grid size-12 place-items-center rounded-xl border border-border"><Copy className="size-4" /></button>

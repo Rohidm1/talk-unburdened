@@ -10,7 +10,7 @@ import { SosButton } from "@/components/site/SosOverlay";
 const links = [
   { href: "/#listeners", key: "nav.profiles" },
   { href: "/#how", key: "nav.how" },
-  { href: "/#pricing", key: "nav.pricing" },
+  { href: "/#free", key: "nav.pricing" },
   { href: "/blog", key: "nav.blog" },
   { href: "/speed-chat", key: "nav.speed" },
   { href: "/community", key: "nav.community" },

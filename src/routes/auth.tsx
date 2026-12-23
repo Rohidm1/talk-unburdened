@@ -15,7 +15,7 @@ type AuthSearch = { partner?: string; redirect?: string };
 
 const title = "Sign in to Anontalk — anonymous, alias-only accounts";
 const description =
-  "Create an alias-only Anontalk account to chat anonymously. Your first 5 messages are free, no real name required.";
+  "Create an alias-only Anontalk account to chat anonymously. Completely free with no message limits, no real name required.";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>): AuthSearch => ({
@@ -132,7 +132,7 @@ function AuthPage() {
                   <img src={partner.avatar} alt="" width={56} height={56} className="size-14 rounded-full object-cover" />
                   <p className="text-sm">
                     <span className="block font-semibold">{partner.displayName} is free to chat</span>
-                    <span className="text-muted-foreground">Create your alias and your first 5 messages are free.</span>
+                    <span className="text-muted-foreground">Create your alias and start chatting. It is completely free.</span>
                   </p>
                 </div>
               ) : null}

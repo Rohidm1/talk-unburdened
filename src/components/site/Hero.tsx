@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
-import { ArrowRight, CreditCard, Lock, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, Gift, Lock, MessageCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@/assets/hero-bg.jpg";
 import heroBgWebp from "@/assets/hero-bg.webp";
@@ -10,12 +10,12 @@ export function Hero({ onStart }: { onStart: () => void }) {
 
   const badges = [
     { icon: Lock, label: t("hero.badgeAnon") },
-    { icon: CreditCard, label: t("hero.badgeCard") },
+    { icon: Gift, label: t("hero.badgeCard") },
     { icon: ShieldCheck, label: t("hero.badgeCall") },
   ];
 
   const stats = [
-    { value: "5", label: t("hero.statPeople") },
+    { value: "100%", label: t("hero.statPeople") },
     { value: "24/7", label: t("hero.statWait") },
     { value: "0", label: t("hero.statPrivate") },
   ];
