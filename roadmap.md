@@ -51,3 +51,7 @@
 - [x] SEO/AEO for the free platform: keyword titles/descriptions, WebApplication (free, price 0) + FAQ schema on home and both landing pages, question-style headings, llms.txt Q&A; venting-first AI tone; all 10 chat partners verified replying. Goes live on next publish.
 
 - [x] Removed bottle, Speed Chat and community usage quotas. Three live regression tests passed above the former thresholds; new unlimited-use text checked in the browser; temporary test content removed.
+
+## Admin access round (24 Dec 2026)
+- [x] Admin account for the Open Ear portal: user `rohid` created with staff + admin roles; portal sign-in verified in the browser (Analytics tab renders).
+- [ ] openearteam.com must serve the portal — blocked: `anontalk.online` is set as Primary, so Lovable redirects openearteam.com to it while the app sends /crm-login back to openearteam.com (redirect loop). User must unset the Primary in Project Settings → Project section → Domains → ⋯ → Unset as primary.
