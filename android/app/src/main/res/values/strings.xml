@@ -1,3 +1,36 @@
 <resources>
-    <string name="app_name">Talk Unburdened</string>
+    <string name="app_name">Anontalk</string>
+    <string name="tagline">A quieter place to talk things through — anonymously.</string>
+    <string name="offline_banner">No internet connection. Changes will retry when you reconnect.</string>
+    <string name="retry">Retry</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_privacy">Privacy</string>
+    <string name="auth_create">Create account</string>
+    <string name="auth_sign_in">Sign in</string>
+    <string name="auth_nickname">Nickname</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_disclosure">Use a nickname. Your messages are sent securely over HTTPS to our service and may receive AI-assisted replies when no team member is available.</string>
+    <string name="home_space_title">A free space to talk</string>
+    <string name="home_space_body">Chat partners are team personas. AI-assisted replies are clearly labelled. This is peer conversation, not medical or professional advice.</string>
+    <string name="home_choose_partner">Choose a chat partner</string>
+    <string name="home_empty">No chat partners are available right now. Pull or tap refresh in a moment.</string>
+    <string name="home_start_chat">Start chat</string>
+    <string name="home_crisis_footer">In immediate danger? Tap SOS or contact local emergency services (112 / 911).</string>
+    <string name="sos_button">SOS</string>
+    <string name="sos_title">Mood SOS · 60s calm breath</string>
+    <string name="sos_subtitle">You are safe right now. Just follow the circle.</string>
+    <string name="sos_done">Well done. Notice your shoulders and jaw soften.</string>
+    <string name="chat_disclosure">Chat partner profiles are team personas. AI-assisted replies are labelled.</string>
+    <string name="chat_placeholder">Write a message…</string>
+    <string name="chat_ai_badge">AI-assisted reply</string>
+    <string name="chat_end_title">End this chat?</string>
+    <string name="chat_end_body">You can always start a new conversation whenever you need to talk.</string>
+    <string name="privacy_title">Settings &amp; privacy</string>
+    <string name="privacy_policy">Read privacy policy</string>
+    <string name="privacy_terms">Read terms of service</string>
+    <string name="privacy_sign_out">Sign out</string>
+    <string name="privacy_delete">Delete account &amp; data</string>
+    <string name="privacy_delete_confirm_title">Permanently delete account?</string>
+    <string name="privacy_delete_confirm_body">This permanently removes your account, chats, and personal content. Type DELETE to confirm.</string>
 </resources>

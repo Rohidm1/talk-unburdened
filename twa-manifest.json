@@ -27,8 +27,8 @@
     "enabled": true
   },
   "signingKey": {
-    "path": "./android.keystore",
-    "alias": "anontalk"
+    "path": "./signing.keystore",
+    "alias": "my-key-alias"
   },
   "shortcuts": [
     {

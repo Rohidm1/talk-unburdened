@@ -14,9 +14,11 @@ export default defineConfig({
   },
   vite: {
     server: {
+      host: "0.0.0.0",
+      port: 3000,
       // The team portal is served from its own address; let the dev server answer
       // requests for it so the address can be tested locally.
-      allowedHosts: ["openearteam.com", "www.openearteam.com", "anontalk.online", "www.anontalk.online"],
+      allowedHosts: true,
     },
   },
 });

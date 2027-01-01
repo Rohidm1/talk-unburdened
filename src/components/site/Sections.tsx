@@ -299,7 +299,7 @@ export function Footer() {
         </ul>
       </nav>
       <div className="mx-auto mt-8 w-full max-w-6xl px-5 text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Anontalk · operated by Open Ear Collective. {t("footer.rights")}
+        © {new Date().getUTCFullYear()} Anontalk · operated by Open Ear Collective. {t("footer.rights")}
       </div>
     </footer>
   );

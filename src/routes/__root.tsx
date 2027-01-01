@@ -202,25 +202,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
-  // The translation widget is a customer-site feature; the portal never loads it.
-  const portal = isPortalAddress();
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
-        {portal ? null : (
-          <>
-            <script type="text/javascript" src="https://cdn.weglot.com/weglot.min.js" />
-            <script
-              type="text/javascript"
-              dangerouslySetInnerHTML={{
-                __html: "Weglot.initialize({ api_key: 'wg_3d2a5891af587e2610ff12a0d894db5c5' });",
-              }}
-            />
-          </>
-        )}
       </head>
-      <body>
+      <body suppressHydrationWarning>
         {children}
         <Scripts />
       </body>
@@ -230,9 +217,30 @@ function RootShell({ children }: { children: ReactNode }) {
 
 const ADSENSE_SRC =
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5982787822958728";
+const WEGLOT_SRC = "https://cdn.weglot.com/weglot.min.js";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  // Load Weglot after hydration so it cannot mutate <html>/<body> attributes
+  // or inject nodes before React finishes hydrating.
+  useEffect(() => {
+    if (isPortalAddress()) return;
+    const init = () => {
+      const weglot = (window as unknown as { Weglot?: { initialize?: (cfg: { api_key: string }) => void } }).Weglot;
+      weglot?.initialize?.({ api_key: "wg_3d2a5891af587e2610ff12a0d894db5c5" });
+    };
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${WEGLOT_SRC}"]`);
+    if (existing) {
+      init();
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = WEGLOT_SRC;
+    s.async = true;
+    s.onload = init;
+    document.head.appendChild(s);
+  }, []);
 
   // AdSense auto-ads inject markup into <body>; loading the script only after
   // hydration keeps the server HTML and the first client render identical.

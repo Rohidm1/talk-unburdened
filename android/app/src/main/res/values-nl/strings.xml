@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Anontalk</string>
+    <string name="tagline">Een rustige plek om je hart te luchten — anoniem.</string>
+    <string name="offline_banner">Geen internetverbinding. Acties worden hervat zodra je weer online bent.</string>
+    <string name="retry">Opnieuw</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_privacy">Privacy</string>
+    <string name="auth_create">Account aanmaken</string>
+    <string name="auth_sign_in">Inloggen</string>
+    <string name="auth_nickname">Bijnaam</string>
+    <string name="auth_email">E-mailadres</string>
+    <string name="auth_password">Wachtwoord</string>
+    <string name="auth_disclosure">Gebruik een bijnaam. Berichten worden versleuteld via HTTPS verzonden en kunnen AI-ondersteunde antwoorden krijgen als er geen teamlid beschikbaar is.</string>
+    <string name="home_space_title">Gratis praten zonder oordeel</string>
+    <string name="home_space_body">Gesprekspartners zijn teamprofielen. AI-ondersteunde antwoorden worden duidelijk gelabeld. Dit is een luisterend oor, geen medisch of professioneel advies.</string>
+    <string name="home_choose_partner">Kies een gesprekspartner</string>
+    <string name="home_empty">Er zijn momenteel geen gesprekspartners beschikbaar. Vernieuw over een moment opnieuw.</string>
+    <string name="home_start_chat">Start chat</string>
+    <string name="home_crisis_footer">In acuut gevaar? Tik op SOS of bel de hulpdiensten (112 / 911).</string>
+    <string name="sos_button">SOS</string>
+    <string name="sos_title">Rustpauze SOS · 60s ademhaling</string>
+    <string name="sos_subtitle">Je bent veilig. Volg rustig de cirkel.</string>
+    <string name="sos_done">Goed gedaan. Voel hoe je schouders en kaak ontspannen.</string>
+    <string name="chat_disclosure">Gesprekspartnerprofielen zijn teamprofielen. AI-antwoorden zijn gelabeld.</string>
+    <string name="chat_placeholder">Schrijf een bericht…</string>
+    <string name="chat_ai_badge">AI-ondersteund antwoord</string>
+    <string name="chat_end_title">Dit gesprek beëindigen?</string>
+    <string name="chat_end_body">Je kunt altijd een nieuw gesprek starten wanneer je wilt praten.</string>
+    <string name="privacy_title">Instellingen &amp; privacy</string>
+    <string name="privacy_policy">Privacybeleid lezen</string>
+    <string name="privacy_terms">Gebruiksvoorwaarden lezen</string>
+    <string name="privacy_sign_out">Uitloggen</string>
+    <string name="privacy_delete">Account &amp; gegevens verwijderen</string>
+    <string name="privacy_delete_confirm_title">Account definitief verwijderen?</string>
+    <string name="privacy_delete_confirm_body">Hiermee verwijder je definitief je account, chats en persoonlijke gegevens. Typ DELETE om te bevestigen.</string>
+</resources>
