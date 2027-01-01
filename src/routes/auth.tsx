@@ -9,18 +9,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { registrationSchema } from "@/lib/account-access";
 import { lovable } from "@/integrations/lovable/index";
-import { listeners } from "@/data/listeners";
+import { NORA } from "@/data/nora";
 import { en } from "@/locales/en";
 
-type AuthSearch = { partner?: string; redirect?: string };
+type AuthSearch = { chat?: 1; redirect?: string };
 
 const title = "Sign in to Anontalk — free, anonymous, alias-only accounts";
 const description =
-  "Create an alias-only Anontalk account to chat anonymously. Completely free with no message limits, no real name required.";
+  "Create an alias-only Anontalk account to talk with Nora, your AI companion. Completely free with no message limits, no real name required.";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>): AuthSearch => ({
-    ...(typeof search["partner"] === "string" && /^[\w-]{1,40}$/.test(search["partner"]) ? { partner: search["partner"] } : {}),
+    ...(search["chat"] === 1 || search["chat"] === "1" || typeof search["partner"] === "string" ? { chat: 1 as const } : {}),
     ...(typeof search["redirect"] === "string" && search["redirect"].startsWith("/") && !search["redirect"].startsWith("//")
       ? { redirect: search["redirect"] }
       : {}),
@@ -41,9 +41,9 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const { partner: partnerId, redirect } = Route.useSearch();
-  const partner = partnerId ? listeners.find((l) => l.id === partnerId) : undefined;
-  const [mode, setMode] = useState<"signin" | "signup">(partnerId ? "signup" : "signin");
+  const { chat, redirect } = Route.useSearch();
+  const forNora = chat === 1;
+  const [mode, setMode] = useState<"signin" | "signup">(forNora ? "signup" : "signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [alias, setAlias] = useState("");
@@ -51,7 +51,7 @@ function AuthPage() {
   const [sent, setSent] = useState(false);
 
   const goNext = () => {
-    if (partnerId) void navigate({ to: "/", search: { partner: partnerId }, replace: true });
+    if (forNora) void navigate({ to: "/", search: { chat: 1 }, replace: true });
     else if (redirect) void navigate({ to: redirect, replace: true });
     else void navigate({ to: "/account", replace: true });
   };
@@ -65,8 +65,8 @@ function AuthPage() {
 
   const google = async () => {
     setBusy(true);
-    if (partnerId) window.sessionStorage.setItem("at.pendingPartner", partnerId);
-    window.__lovableEvents?.track?.("project.signup_started", { method: "google", with_partner: !!partner });
+    if (forNora) window.sessionStorage.setItem("at.pendingChat", "1");
+    window.__lovableEvents?.track?.("project.signup_started", { method: "google", with_partner: forNora });
     const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
     if (result.error) {
       setBusy(false);
@@ -94,7 +94,7 @@ function AuthPage() {
           },
         });
         if (error) throw error;
-        window.__lovableEvents?.track?.("project.signup_completed", { method: "email", with_partner: !!partner });
+        window.__lovableEvents?.track?.("project.signup_completed", { method: "email", with_partner: forNora });
         if (!data.session) {
           setSent(true);
           return;
@@ -128,17 +128,17 @@ function AuthPage() {
             </div>
           ) : (
             <>
-              {partner ? (
+              {forNora ? (
                 <div className="mb-5 flex items-center gap-3 rounded-2xl bg-secondary p-3">
-                  <img src={partner.avatar} alt="" width={56} height={56} className="size-14 rounded-full object-cover" />
+                  <img src={NORA.avatar} alt="" width={56} height={56} className="size-14 rounded-full" />
                   <p className="text-sm">
-                    <span className="block font-semibold">{partner.displayName} is free to chat</span>
-                    <span className="text-muted-foreground">Create your alias and start chatting. It is completely free.</span>
+                    <span className="block font-semibold">Nora is ready to listen</span>
+                    <span className="text-muted-foreground">Choose a nickname and your message goes straight to her. It is completely free.</span>
                   </p>
                 </div>
               ) : null}
               <h1 className="font-display text-2xl font-semibold tracking-tight">
-                {mode === "signin" ? "Welcome back" : partner ? `Message ${partner.displayName}` : "Create your alias"}
+                {mode === "signin" ? "Welcome back" : forNora ? "Talk to Nora" : "Create your alias"}
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 {en.onboarding.accountValue}

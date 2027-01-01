@@ -119,10 +119,10 @@ function BlogIndex() {
             </p>
             <Link
               to="/"
-              hash="listeners"
+              hash="nora"
               className="glow-cta mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
             >
-              Start an anonymous chat <ArrowRight className="size-4" />
+              Talk to Nora <ArrowRight className="size-4" />
             </Link>
           </div>
         </Reveal>

@@ -107,7 +107,7 @@ export function WingsCard() {
         <p className="mt-3 text-sm text-primary">Highest level reached. Thank you for lighting the way.</p>
       )}
       <p className="mt-3 text-xs text-muted-foreground">
-        Earn wings by replying in the community, getting upvotes, sending bottle echoes and buddy notes, and joining Speed Chats. Levels: {WING_LEVELS.map((l) => l.name).join(" → ")}.
+        Earn wings by replying in the community, getting upvotes, and sending bottle echoes. Levels: {WING_LEVELS.map((l) => l.name).join(" → ")}.
       </p>
     </section>
   );

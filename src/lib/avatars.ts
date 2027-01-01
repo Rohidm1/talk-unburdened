@@ -1,4 +1,5 @@
 export const avatarByKey: Record<string, string> = {
+  "nora": "/avatars/nora.svg",
   "partner-1": "/avatars/partner-1.jpg",
   "partner-2": "/avatars/partner-2.jpg",
   "partner-3": "/avatars/partner-3.jpg",

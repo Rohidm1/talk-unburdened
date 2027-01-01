@@ -8,16 +8,14 @@ import { useAuth } from "@/hooks/useAuth";
 import { SosButton } from "@/components/site/SosOverlay";
 
 const links = [
-  { href: "/#listeners", key: "nav.profiles" },
+  { href: "/#nora", key: "nav.profiles" },
   { href: "/#how", key: "nav.how" },
   { href: "/#free", key: "nav.pricing" },
   { href: "/blog", key: "nav.blog" },
-  { href: "/speed-chat", key: "nav.speed" },
   { href: "/community", key: "nav.community" },
   { href: "/bottles", key: "nav.bottles" },
   { href: "/dilemma", key: "nav.dilemma" },
   { href: "/wellness", key: "nav.wellness" },
-  { href: "/buddies", key: "nav.buddies" },
   { href: "/help", key: "nav.help" },
   { href: "/#faq", key: "nav.faq" },
   { href: "/#contact", key: "nav.contact" },

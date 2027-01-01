@@ -40,7 +40,7 @@ The fastest way to vent anonymously is a one-to-one anonymous text chat: no acco
 ## Option 1: One-to-one anonymous chat
 Best for: the unfiltered version, tonight, without an audience.
 
-You pick someone who is available, type the thing, and get a real reply. There is no comment section, no upvotes, no screenshot risk from a crowd. On Anontalk you sign up with just an email and a nickname — no real name, no photo — and your first five messages are free. Phone numbers, email addresses and other personal details are blurred automatically, so even if you slip, the chat protects you.
+You type the thing and get a reply meant only for you. There is no comment section, no upvotes, no screenshot risk from a crowd. On Anontalk you talk with Nora, an AI companion who listens without judgment. You sign up with just an email and a nickname — no real name, no photo — and it is completely free. Phone numbers, email addresses and other personal details are blurred automatically, so even if you slip, the chat protects you.
 
 What to watch for: avoid random-pairing roulette sites. You want to choose who you talk to, not be thrown at whoever the algorithm found.
 
@@ -69,7 +69,7 @@ A notes app, a paper notebook, a letter you never send. It sounds too simple, bu
 A stranger has no history with you, no stake in the outcome, and no image of you to protect. That removes the two biggest brakes on honesty. You do not need them to fix anything — you need the thing out of your head and into a sentence, witnessed by one person who takes it seriously. That is the whole mechanism, and it works.
 
 ## How Anontalk fits in
-Anontalk is an anonymous text chat with friendly chat partners who are there to listen. You choose who to talk to, it is completely free, with no limit on how many messages you send. No real name, no photo, and you can leave whenever you like.`,
+Anontalk is an anonymous text chat with Nora, an AI companion who is there to listen at any hour. It is completely free, with no limit on how many messages you send. No real name, no photo, and you can leave whenever you like.`,
   },
   {
     slug: "no-one-to-talk-to",
@@ -95,7 +95,7 @@ If you are in danger or thinking about hurting yourself, call 112 (in Europe) or
 
 ## Who can I talk to when I have no one?
 More people than it feels like at 2am:
-- A stranger online who chose to be available. On Anontalk, chat partners are there to listen. They are not there to judge you or try to fix you.
+- A listener who is always available. On Anontalk, Nora is an AI companion who is there to listen. She is not there to judge you or try to fix you.
 - An old friend or classmate. People are usually glad to hear from someone again, even after years.
 - A sibling, cousin or other relative you used to get on with.
 - People who share a hobby, like a gym, a running club, a game server or a volunteering group. You talk about the activity first, and real conversations come later.
@@ -129,7 +129,7 @@ Once tonight is handled, the bigger question gets easier:
 - Keep practising honest sentences. People who say real things to strangers get noticeably better at saying them to people they know. Tonight's conversation is the rehearsal.
 
 ## How Anontalk works
-Anontalk is an anonymous text chat with friendly chat partners. You sign up with just an email and a nickname, with no real name and no photo. It is completely free, with no limit on how many messages you send. You choose who to chat with, and you can leave whenever you like.`,
+Anontalk is an anonymous text chat with Nora, a supportive AI companion. You sign up with just an email and a nickname, with no real name and no photo. It is completely free, with no limit on how many messages you send, and you can leave whenever you like.`,
   },
   {
     slug: "omegle-alternative-that-is-not-a-lottery",
@@ -152,7 +152,7 @@ Ask former users what they miss and it is rarely the webcam. It is the feeling o
 - Clear costs. Free to try, and no surprise subscriptions.
 
 ## Why matched beats random
-A random stranger owes you nothing and often acts like it. A chat partner who chose to be available tonight, who you picked because their vibe matched yours, is a different experience entirely. You lose the slot-machine thrill; you gain the conversation you came for.
+A random stranger owes you nothing and often acts like it. A patient listener who is there every time, and who is only there to hear you out, is a different experience entirely. You lose the slot-machine thrill; you gain the conversation you came for.
 
 ## Try it the right way
 Pick the mood you are in, not the person you think you should be. Start with the honest sentence. Give it five messages before you decide. That is how long it takes to tell the difference between a lottery and a conversation.`,

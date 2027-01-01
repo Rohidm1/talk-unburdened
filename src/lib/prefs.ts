@@ -1,5 +1,5 @@
 /** Per-device alert preferences (granular toggles in My account → App settings). */
-export type AlertKind = "chat" | "bottles" | "community" | "wellness" | "buddies";
+export type AlertKind = "chat" | "bottles" | "community" | "wellness" | "buddies"; // "buddies" is kept for saved settings
 const KEY = "at.alert.prefs";
 const DEFAULTS: Record<AlertKind, boolean> = { chat: true, bottles: true, community: true, wellness: true, buddies: true };
 

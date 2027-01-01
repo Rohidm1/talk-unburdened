@@ -35,7 +35,7 @@ export function WelcomeGate() {
         </p>
         <ul className="mt-4 space-y-2 text-sm">
           <li>💛 This is a wellness community, <strong>not a dating app</strong>.</li>
-          <li>🤝 Conversations are with peers, not professional advice.</li>
+          <li>🤝 Nora is an AI companion who listens. She is not professional advice.</li>
           <li>🆘 In a crisis, use the <strong>SOS</strong> button or a helpline right away.</li>
           <li>🔞 You must be <strong>18 or older</strong>.</li>
         </ul>

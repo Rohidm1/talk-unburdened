@@ -157,7 +157,7 @@ const TREE: Record<string, Node> = {
   lonely: {
     q: "Would talking to someone help?",
     options: [
-      { label: "Yes", tip: "A chat partner is available 24/7 — and it is completely free." },
+      { label: "Yes", tip: "Nora, your AI companion, is there 24/7 — and it is completely free." },
       { label: "Not yet", tip: "Drop a message in a bottle. Someone will send an echo back." },
     ],
   },

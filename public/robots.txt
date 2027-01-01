@@ -3,7 +3,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -19,7 +18,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -35,7 +33,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -51,7 +48,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -67,7 +63,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -83,7 +78,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -99,7 +93,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -115,7 +108,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -131,7 +123,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -147,7 +138,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -163,7 +153,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -179,7 +168,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -195,7 +183,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -211,7 +198,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -227,7 +213,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -252,7 +237,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /admin
 Disallow: /auth
 Disallow: /checkout/
@@ -265,7 +249,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -281,7 +264,6 @@ Allow: /
 Disallow: /account
 Disallow: /dashboard/
 Disallow: /settings/
-Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth

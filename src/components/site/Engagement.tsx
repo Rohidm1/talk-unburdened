@@ -104,7 +104,7 @@ export function FirstMatchBonus({ onStart }: { onStart: () => void }) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="glass-strong sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle className="font-display">First match bonus 🎉</DialogTitle>
+          <DialogTitle className="font-display">First chat bonus 🎉</DialogTitle>
         </DialogHeader>
         <p className="text-sm text-muted-foreground">
           Start a chat in the next{" "}

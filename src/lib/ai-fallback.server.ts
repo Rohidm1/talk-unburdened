@@ -42,7 +42,7 @@ export async function generateAiReply(sessionId: string, userId: string) {
     if (!rows || rows.length < 500) break;
   }
   const messages = [
-    { role: "system", content: SYSTEM_PROMPT + personaPromptFor(listener?.display_name ?? "your chat partner", listener?.languages) },
+    { role: "system", content: SYSTEM_PROMPT + personaPromptFor(listener?.display_name ?? "Nora", listener?.languages) },
     ...history.map((message) => ({
       role: message.sender_role === "client" ? "user" : "assistant",
       content: message.body,

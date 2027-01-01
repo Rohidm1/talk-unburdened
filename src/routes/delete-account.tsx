@@ -37,7 +37,7 @@ function DeleteAccountPage() {
           content: (
             <ul>
               <li>Your account, nickname and email address.</li>
-              <li>Your chats and Speed Chat messages.</li>
+              <li>Your chats with Nora.</li>
               <li>Your bottles, bottle replies, dilemma votes and arguments.</li>
               <li>Your community posts are emptied and removed from view.</li>
             </ul>

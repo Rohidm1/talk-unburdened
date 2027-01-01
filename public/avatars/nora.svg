@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Nora">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#27365c"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fde9b8"/>
+      <stop offset="0.45" stop-color="#f5b942"/>
+      <stop offset="1" stop-color="#f5b942" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="120" height="120" rx="60" fill="url(#bg)"/>
+  <circle cx="60" cy="60" r="46" fill="url(#glow)" opacity="0.55"/>
+  <circle cx="60" cy="60" r="22" fill="#fbd784"/>
+  <circle cx="60" cy="60" r="31" fill="none" stroke="#f5b942" stroke-opacity="0.5" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="40" fill="none" stroke="#f5b942" stroke-opacity="0.25" stroke-width="1.5"/>
+</svg>

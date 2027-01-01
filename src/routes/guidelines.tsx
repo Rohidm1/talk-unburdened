@@ -46,7 +46,7 @@ function GuidelinesPage() {
             </>
           ),
         },
-        { id: "reporting", title: "How to report", content: <p>Use the Report button in Speed Chat or our <a href="/#contact">contact form</a>. Say what happened, where and roughly when.</p> },
+        { id: "reporting", title: "How to report", content: <p>Use the Report button next to a post, a bottle or in your chat, or our <a href="/#contact">contact form</a>. Say what happened, where and roughly when.</p> },
         { id: "consequences", title: "Consequences", content: <p>Depending on how serious or repeated a breach is, we may warn you, remove content or suspend your account. See also our <a href="/terms">Terms of Service</a>.</p> },
       ]}
     />

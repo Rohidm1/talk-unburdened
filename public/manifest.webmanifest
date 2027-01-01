@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Anontalk – Anonymous chat & peer support",
   "short_name": "Anontalk",
-  "description": "Talk things through anonymously, 24/7: chat partners, Speed Chat, community and wellness tools. 100% free, with no message limits.",
+  "description": "Talk things through anonymously, 24/7: Nora, your AI companion, plus community and wellness tools. 100% free, with no message limits.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

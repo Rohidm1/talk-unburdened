@@ -3,11 +3,11 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
-import type { Listener } from "@/data/listeners";
+import { NORA } from "@/data/nora";
 import { en } from "@/locales/en";
 import { rememberChatDraft, clearChatDraft } from "@/lib/chat-draft";
 
-export function FirstMessageDialog({ listener, onClose }: { listener: Listener; onClose: () => void }) {
+export function FirstMessageDialog({ onClose }: { onClose: () => void }) {
   const [draft, setDraft] = useState("");
   const [invited, setInvited] = useState(false);
   const copy = en.onboarding;
@@ -15,7 +15,8 @@ export function FirstMessageDialog({ listener, onClose }: { listener: Listener; 
     <Dialog open onOpenChange={(open) => { if (!open) { clearChatDraft(); onClose(); } }}>
       <DialogContent className="max-h-[90dvh] w-[calc(100%_-_2rem)] overflow-y-auto rounded-3xl border-border bg-card sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl">{invited ? copy.continueTitle : copy.title.replace("{name}", listener.displayName)}</DialogTitle>
+          <img src={NORA.avatar} alt="" width={56} height={56} className="mb-2 size-14 rounded-full" />
+          <DialogTitle className="font-display text-2xl">{invited ? copy.continueTitle : copy.title}</DialogTitle>
           <DialogDescription>{invited ? copy.continueDescription : copy.description}</DialogDescription>
         </DialogHeader>
         {!invited ? (
@@ -32,7 +33,7 @@ export function FirstMessageDialog({ listener, onClose }: { listener: Listener; 
             </ul>
             <p className="text-xs text-muted-foreground">{copy.draftPrivacy}</p>
             <Button asChild className="w-full">
-              <Link to="/auth" search={{ partner: listener.id }} onClick={() => { rememberChatDraft(listener.id, draft.trim()); onClose(); }}>{copy.create}</Link>
+              <Link to="/auth" search={{ chat: 1 }} onClick={() => { rememberChatDraft(NORA.id, draft.trim()); onClose(); }}>{copy.create}</Link>
             </Button>
             <Button variant="ghost" onClick={() => setInvited(false)}>{copy.edit}</Button>
           </>

@@ -1,13 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import "@/lib/i18n";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
-import { ListenerCard } from "@/components/site/ListenerCard";
 import { ChatDialog } from "@/components/site/ChatDialog";
 import { FirstMessageDialog } from "@/components/site/FirstMessageDialog";
 import {
@@ -20,25 +17,16 @@ import {
 } from "@/components/site/Sections";
 import { FloatingChat } from "@/components/site/FloatingChat";
 import { DailyCheckIn, SessionMilestones } from "@/components/site/Retention";
-import { Reveal } from "@/components/site/Reveal";
 import { ParticleField } from "@/components/site/ParticleField";
 import { XpLayer } from "@/components/site/XpLayer";
 import { ProgressWidget } from "@/components/site/ProgressWidget";
-import { ComplimentDialog } from "@/components/site/ComplimentDialog";
-import {
-  MatchingRadar,
-  MoodDialog,
-  type DepthId,
-  type MoodId,
-} from "@/components/site/MatchFlow";
-import { IcebreakerQuiz } from "@/components/site/IcebreakerQuiz";
 import { FirstMatchBonus } from "@/components/site/Engagement";
 import { logEngagement } from "@/lib/engagement";
 import { playSfx } from "@/lib/sfx";
 import { awardXp } from "@/lib/gamification";
-import { listeners as fallbackListeners, type Listener } from "@/data/listeners";
+import { NORA } from "@/data/nora";
+import { NoraIntro } from "@/components/site/NoraIntro";
 import { endChat, startChat } from "@/lib/chat.functions";
-import { listPublicListeners } from "@/lib/listeners.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { AdSenseSlot } from "@/components/site/AdSenseSlot";
 
@@ -51,9 +39,9 @@ import { pageHead, jsonLd, homeGraphSchema } from "@/lib/seo";
 
 
 export const Route = createFileRoute("/")({
-  validateSearch: (search: Record<string, unknown>): { chat?: 1; partner?: string } => ({
-    ...(search["chat"] === 1 || search["chat"] === "1" ? { chat: 1 as const } : {}),
-    ...(typeof search["partner"] === "string" && /^[\w-]{1,40}$/.test(search["partner"]) ? { partner: search["partner"] } : {}),
+  // `partner` is accepted only so links shared before Nora still open the chat.
+  validateSearch: (search: Record<string, unknown>): { chat?: 1 } => ({
+    ...(search["chat"] === 1 || search["chat"] === "1" || typeof search["partner"] === "string" ? { chat: 1 as const } : {}),
   }),
   head: () => ({
     ...pageHead({ title: homeTitle, description: homeDescription, path: "/" }),
@@ -63,126 +51,66 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const { t } = useTranslation();
   const navigate = useNavigate();
-  const { chat: autoChat, partner: partnerParam } = Route.useSearch();
+  const { chat: autoChat } = Route.useSearch();
   const { user, loading: authLoading } = useAuth();
-  const fetchListeners = useServerFn(listPublicListeners);
   const start = useServerFn(startChat);
   const stop = useServerFn(endChat);
 
-  const [activeListener, setActiveListener] = useState<Listener | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
-  const [pending, setPending] = useState<Listener | null>(null);
-  const [guestListener, setGuestListener] = useState<Listener | null>(null);
-  const [mood, setMood] = useState<MoodId | null>(null);
-  const [depth, setDepth] = useState<DepthId | null>(null);
-  const [searching, setSearching] = useState(false);
-  const [quizFor, setQuizFor] = useState<string | null>(null);
-  const [compliment, setCompliment] = useState<string | null>(null);
+  const [starting, setStarting] = useState(false);
+  const [guestOpen, setGuestOpen] = useState(false);
 
-  const publicListeners = useQuery({
-    queryKey: ["public-listeners"],
-    queryFn: () => fetchListeners(),
-  });
-
-  const listenersOnline = useMemo(() => {
-    const rowsByName = new Map((publicListeners.data ?? []).map((row) => [row.display_name, row]));
-    return fallbackListeners.flatMap((listener) => {
-      const row = rowsByName.get(listener.displayName);
-      if (!row) return [];
-      // A stand-in always covers the chat when no agent is around, so a
-      // profile is never shown as offline.
-      return [{ ...listener, id: row.id, status: row.status === "offline" ? "online" : row.status }];
-    });
-  }, [publicListeners.data]);
-
-  async function handleChat(listener: Listener) {
+  /** Opens the conversation with Nora; visitors first write a draft. */
+  async function talkToNora() {
+    if (starting || sessionId) return;
     if (!user) {
-      setGuestListener(listener);
+      setGuestOpen(true);
       return;
     }
     playSfx("click");
-    setPending(listener);
-  }
-
-  /** One-click start: picks whoever is free right now. */
-  function quickChat() {
-    const pool = listenersOnline.filter((l) => l.status === "online");
-    const pick = (pool.length ? pool : listenersOnline)[
-      Math.floor(Math.random() * Math.max(1, (pool.length ? pool : listenersOnline).length))
-    ];
-    if (!pick) {
-      document.getElementById("listeners")?.scrollIntoView({ behavior: "smooth" });
-      return;
-    }
-    void handleChat(pick);
-  }
-
-  // `/?chat=1` (from the floating button on other pages) opens the flow directly.
-  const [autoStarted, setAutoStarted] = useState(false);
-  useEffect(() => {
-    if (!autoChat || autoStarted || authLoading || listenersOnline.length === 0) return;
-    setAutoStarted(true);
-    void navigate({ to: "/", search: {}, replace: true });
-    quickChat();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoChat, autoStarted, authLoading, listenersOnline.length]);
-
-  // After sign-up, reopen the chat partner the visitor originally tapped.
-  const [partnerStarted, setPartnerStarted] = useState(false);
-  useEffect(() => {
-    if (partnerStarted || authLoading || !user || listenersOnline.length === 0) return;
-    const wanted = partnerParam ?? window.sessionStorage.getItem("at.pendingPartner");
-    if (!wanted) return;
-    setPartnerStarted(true);
-    window.sessionStorage.removeItem("at.pendingPartner");
-    const match = listenersOnline.find((l) => l.id === wanted);
-    if (partnerParam) void navigate({ to: "/", search: {}, replace: true });
-    if (match) void handleChat(match);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [partnerParam, partnerStarted, authLoading, user, listenersOnline.length]);
-
-  async function startMatched(listener: Listener) {
-    setSearching(true);
-    const minRadar = new Promise((r) => window.setTimeout(r, 2200));
-    setActiveListener(listener);
+    setStarting(true);
     try {
-      const result = await start({ data: { listenerId: listener.id } });
-      await minRadar;
-      setSearching(false);
+      const result = await start();
       if (!result.ok) {
-        setActiveListener(null);
-        if (result.reason === "blocked") {
-          toast.error("Your account is on hold.");
-        } else {
-          toast.error("No chat partner is available right now. Please try again in a moment.");
-        }
+        toast.error(
+          result.reason === "blocked"
+            ? "Your account is on hold."
+            : "Nora can't be reached right now. Please try again in a moment.",
+        );
         return;
       }
-      playSfx("match");
-      awardXp(15, "+15 XP · new match");
-      logEngagement("match_started", { mood, depth, sessionId: result.sessionId });
-      setQuizFor(listener.displayName);
+      awardXp(15, "+15 XP · new conversation");
+      logEngagement("match_started", { sessionId: result.sessionId });
       setSessionId(result.sessionId);
     } catch {
-      setSearching(false);
-      setActiveListener(null);
       toast.error("The chat could not be started. Please refresh and try again.");
+    } finally {
+      setStarting(false);
     }
   }
 
+  // `/?chat=1` (the chat button on other pages, or right after sign-up) opens Nora directly.
+  const [autoStarted, setAutoStarted] = useState(false);
+  useEffect(() => {
+    if (autoStarted || authLoading) return;
+    const pending = window.sessionStorage.getItem("at.pendingChat") === "1";
+    if (!autoChat && !(pending && user)) return;
+    setAutoStarted(true);
+    window.sessionStorage.removeItem("at.pendingChat");
+    if (autoChat) void navigate({ to: "/", search: {}, replace: true });
+    void talkToNora();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoChat, autoStarted, authLoading, user]);
+
   async function handleChatEnd(_reason: "user" | "closed") {
-    const partner = activeListener?.displayName ?? null;
     if (sessionId) {
       try {
         await stop({ data: { sessionId } });
       } catch {
         /* ignore */
       }
-      if (partner) setCompliment(partner);
     }
-    setActiveListener(null);
     setSessionId(null);
   }
 
@@ -193,11 +121,7 @@ function HomePage() {
       <SessionMilestones />
       <Header />
       <main>
-        <Hero
-          onStart={() =>
-            document.getElementById("listeners")?.scrollIntoView({ behavior: "smooth" })
-          }
-        />
+        <Hero onStart={() => void talkToNora()} />
 
         <DirectAnswer />
         <TrustBadges />
@@ -206,27 +130,7 @@ function HomePage() {
           <SosCard />
         </div>
 
-        <section id="listeners" className="mx-auto max-w-6xl px-5 py-16">
-          <div className="mb-8 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-semibold sm:text-3xl">
-                {t("listeners.title")}
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">{t("listeners.subtitle")}</p>
-            </div>
-            <span className="shrink-0 rounded-full border border-border bg-card px-3 py-1 text-sm">
-              100% free
-            </span>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {listenersOnline.map((l: Listener, i: number) => (
-              <Reveal key={l.id} delay={0.05 * (i % 3)}>
-                <ListenerCard listener={l} onChat={() => handleChat(l)} />
-              </Reveal>
-            ))}
-          </div>
-        </section>
+        <NoraIntro onStart={() => void talkToNora()} busy={starting} />
 
         <ChatIntro />
         <ProgressWidget />
@@ -250,16 +154,16 @@ function HomePage() {
             <div className="glass flex flex-col justify-center rounded-3xl p-6 md:p-8">
               <h2 className="font-display text-2xl font-semibold">Ready when you are</h2>
               <p className="mt-2 max-w-md text-sm text-muted-foreground">
-                One tap connects you with whoever is free right now. No profile to fill in, no
-                queue, and it is completely free.
+                Nora is here whenever something is on your mind. No waiting, nothing to fill in,
+                and it is completely free.
               </p>
               <div className="mt-5">
                 <button
                   type="button"
-                  onClick={quickChat}
+                  onClick={() => void talkToNora()}
                   className="glow-cta inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.02]"
                 >
-                  Chat with someone now
+                  Talk to Nora now
                 </button>
               </div>
               <p className="mt-4 text-sm text-muted-foreground">
@@ -291,58 +195,13 @@ function HomePage() {
       </main>
       <Footer />
 
-      {guestListener ? <FirstMessageDialog key={guestListener.id} listener={guestListener} onClose={() => setGuestListener(null)} /> : null}
+      {guestOpen ? <FirstMessageDialog onClose={() => setGuestOpen(false)} /> : null}
 
-      <ChatDialog
-        listener={activeListener}
-        sessionId={searching || quizFor ? null : sessionId}
-        onEnd={handleChatEnd}
-      />
+      <ChatDialog sessionId={sessionId} onEnd={handleChatEnd} />
 
-      <IcebreakerQuiz
-        open={quizFor !== null}
-        partnerName={quizFor ?? ""}
-        onDone={() => setQuizFor(null)}
-      />
+      <FirstMatchBonus onStart={() => void talkToNora()} />
 
-      <MoodDialog
-        open={pending !== null}
-        onCancel={() => setPending(null)}
-        onPick={(m, d) => {
-          const listener = pending;
-          setMood(m);
-          setDepth(d);
-          setPending(null);
-          logEngagement("mood_selected", { mood: m });
-          logEngagement("depth_selected", { mood: m, depth: d });
-          if (listener) void startMatched(listener);
-        }}
-      />
-
-      <MatchingRadar
-        open={searching}
-        mood={mood}
-        partnerName={activeListener?.displayName}
-        onCancel={() => {
-          setSearching(false);
-          setActiveListener(null);
-          logEngagement("match_skipped", { mood, depth });
-        }}
-      />
-
-      <ComplimentDialog
-        open={compliment !== null}
-        partnerName={compliment ?? ""}
-        onClose={() => setCompliment(null)}
-      />
-
-      <FirstMatchBonus
-        onStart={() =>
-          document.getElementById("listeners")?.scrollIntoView({ behavior: "smooth" })
-        }
-      />
-
-      {!activeListener && !searching ? <FloatingChat onStart={quickChat} /> : null}
+      {!sessionId ? <FloatingChat onStart={() => void talkToNora()} /> : null}
     </div>
   );
 }

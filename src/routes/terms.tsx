@@ -47,7 +47,7 @@ function TermsPage() {
           title: "Anontalk is free",
           content: (
             <>
-              <p>Anontalk is free to use. There are no credits, subscriptions or purchases, and there is no limit on the number of chat messages you send. This covers 1-on-1 chat, Speed Chat, the community, bottles, dilemmas and the wellness tools.</p>
+              <p>Anontalk is free to use. There are no credits, subscriptions or purchases, and there is no limit on the number of chat messages you send. This covers chatting with Nora, the community, bottles, dilemmas and the wellness tools.</p>
               <p>To keep the community friendly, a few features have daily or per-minute posting limits. We may change or end features, and we will not charge you for the service without telling you first and asking for your agreement.</p>
               <p>Credits bought before the service became free are no longer needed. If you have a question about an earlier purchase, use the contact form. Nothing in these terms limits your statutory consumer rights.</p>
             </>

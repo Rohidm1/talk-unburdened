@@ -26,11 +26,11 @@ const faqs = [
   },
   {
     q: "Can I really vent to someone without telling them who I am?",
-    a: "Yes. You choose an alias when you sign up and that is the only thing your chat partner sees. We never show your real name, email or phone number.",
+    a: "Yes. You choose an alias when you sign up and that is the only name you go by. You talk with Nora, an AI companion, and we never ask for your real name.",
   },
   {
     q: "Who reads my messages?",
-    a: "Speed Chat matches you with another real user; chat partner profiles are personas run by our team, and available team members have priority, with labelled AI fallback when none can handle the chat.",
+    a: "Nora, Anontalk's AI companion, reads and answers your messages. Conversations are stored to provide the service and our team may review them for safety.",
   },
   {
     q: "Is venting online free?",
@@ -98,7 +98,7 @@ const reasons = [
 
 const steps = [
   "Sign up with an alias. It takes about twenty seconds.",
-  "Pick a chat partner who is online, or try Speed Chat.",
+  "Open the chat with Nora, your AI companion. She is there day and night.",
   "Type it all out. It is 100% free.",
 ];
 
@@ -186,13 +186,6 @@ function VentPage() {
               </AccordionItem>
             ))}
           </Accordion>
-          <p className="mt-6 text-sm text-muted-foreground">
-            Prefer a random chat?{" "}
-            <Link to="/talk-to-strangers" className="text-primary underline">
-              Talk to strangers anonymously
-            </Link>
-            .
-          </p>
         </section>
 
         <section className="mx-auto w-full max-w-3xl px-5 pb-20">

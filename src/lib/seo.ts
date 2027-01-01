@@ -71,10 +71,10 @@ export function webApplicationSchema(description: string, path = "/") {
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
     featureList: [
-      "Free anonymous 1-on-1 text chat under a nickname",
+      "Free text chat with Nora, a supportive AI companion, under a nickname",
       "Vent and talk about personal matters with no message limit",
-      "Labelled AI replies when no team member is available",
-      "Speed Chat, community board, message bottles, dilemmas and wellness tools",
+      "Available 24/7 with replies within moments",
+      "Community board, message bottles, dilemmas and wellness tools",
     ],
     audience: { "@type": "PeopleAudience", suggestedMinAge: 18 },
     publisher: { "@id": organizationSchema["@id"] },

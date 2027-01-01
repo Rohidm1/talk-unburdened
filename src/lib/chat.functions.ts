@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { NOTE_CATEGORIES } from "@/lib/portal-rules";
+import { NORA } from "@/data/nora";
 
 const sessionInput = (input: unknown) => z.object({ sessionId: z.string().uuid() }).parse(input);
 
@@ -9,8 +10,7 @@ const sessionInput = (input: unknown) => z.object({ sessionId: z.string().uuid()
 
 export const startChat = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input) => z.object({ listenerId: z.string().uuid() }).parse(input))
-  .handler(async ({ data, context }) => {
+  .handler(async ({ context }) => {
     const { userId } = context;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -29,40 +29,27 @@ export const startChat = createServerFn({ method: "POST" })
     if (!profile) return deny("busy");
     if (profile.is_blocked) return deny("blocked");
 
-    // Only chat partners that are currently shown on the site can be chosen.
-    const { data: listener } = await supabaseAdmin
+    // Every chat is with Nora; nobody is matched or queued for a team member.
+    const { data: nora } = await supabaseAdmin
       .from("listeners")
       .select("id")
-      .eq("id", data.listenerId)
+      .eq("id", NORA.id)
       .eq("is_active", true)
       .maybeSingle();
-    if (!listener) return deny("busy");
+    if (!nora) return deny("busy");
 
-    const { data: agentId } = await supabaseAdmin.rpc("assign_chat_agent", {
-      _listener_id: data.listenerId,
-      _client_id: userId,
-    });
     const { data: session, error } = await supabaseAdmin
       .from("chat_sessions")
       .insert({
         client_id: userId,
-        listener_id: data.listenerId,
-        agent_user_id: agentId ?? null,
+        listener_id: nora.id,
+        agent_user_id: null,
         mode: "free",
-        status: agentId ? "ringing" : "queued",
+        status: "queued",
       })
       .select("id")
       .single();
     if (error) throw new Error(error.message);
-
-    if (agentId) {
-      await supabaseAdmin
-        .from("client_agent_routes")
-        .upsert(
-          { client_id: userId, listener_id: data.listenerId, agent_user_id: agentId },
-          { onConflict: "client_id,listener_id" },
-        );
-    }
 
     const { logChatEvent } = await import("@/lib/chat.server");
     await logChatEvent(session.id, "request_received", "client", "New request received");

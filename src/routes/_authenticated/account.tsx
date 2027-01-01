@@ -71,12 +71,12 @@ function AccountPage() {
             Hey {profile?.alias ?? "there"}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Signed in with a nickname. Only your alias is visible to chat partners.
+            Signed in with a nickname. You go by your alias everywhere on Anontalk.
           </p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" asChild>
-            <Link to="/">Find a chat partner</Link>
+            <Link to="/">Talk to Nora</Link>
           </Button>
           <Button variant="ghost" onClick={() => void signOut()}>
             <LogOut className="size-4" /> Sign out
@@ -107,7 +107,7 @@ function AccountPage() {
 
         <div className="rounded-3xl border border-border bg-card p-6">
           <h2 className="font-display text-lg font-semibold">Your alias</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Change how chat partners see you.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Change the name you go by.</p>
           <div className="mt-4 flex flex-col gap-2">
             <Label htmlFor="alias">New alias</Label>
             <Input

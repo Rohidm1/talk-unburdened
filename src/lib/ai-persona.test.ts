@@ -23,6 +23,8 @@ describe("persona prompt", () => {
 
   it("asks for short, unformatted, human replies", () => {
     expect(SYSTEM_PROMPT).toMatch(/Never use bullet points/);
+    expect(SYSTEM_PROMPT).toMatch(/You are Nora, the AI companion/);
+    expect(SYSTEM_PROMPT).toMatch(/never offer to find, match or hand over to another person/);
     expect(SYSTEM_PROMPT).toMatch(/under about 350 characters/);
   });
 });

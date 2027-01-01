@@ -1,18 +1,17 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, Users, Waves, Zap, MessageCircle, Leaf } from "lucide-react";
+import { Home, Users, Waves, MessageCircle, Leaf } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { markSeen, useBadges } from "@/hooks/useBadges";
 import { haptic } from "@/lib/native";
 
-type Item = { to: "/" | "/community" | "/bottles" | "/speed-chat" | "/wellness"; label: string; icon: LucideIcon; badge?: "chat" | "bottles"; chat?: true };
+type Item = { to: "/" | "/community" | "/bottles" | "/wellness"; label: string; icon: LucideIcon; badge?: "chat" | "bottles"; chat?: true };
 
 const ITEMS: Item[] = [
   { to: "/", label: "Home", icon: Home },
   { to: "/community", label: "Community", icon: Users },
+  { to: "/", label: "Nora", icon: MessageCircle, badge: "chat", chat: true },
   { to: "/bottles", label: "Bottles", icon: Waves, badge: "bottles" },
-  { to: "/", label: "Chat", icon: MessageCircle, badge: "chat", chat: true },
-  { to: "/speed-chat", label: "Speed", icon: Zap },
   { to: "/wellness", label: "Wellness", icon: Leaf },
 ];
 
@@ -33,7 +32,7 @@ export function BottomNav() {
       aria-label="Main"
       className="bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/90 backdrop-blur-xl md:hidden"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-6">
+      <ul className="mx-auto grid max-w-lg grid-cols-5">
         {ITEMS.map((item) => {
           const active = item.chat ? path === "/" && chatOpen : item.to === "/" ? path === "/" && !chatOpen : path.startsWith(item.to);
           const count = item.badge ? badges[item.badge] : 0;

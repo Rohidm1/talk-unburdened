@@ -53,7 +53,6 @@ export function AppSettings() {
               ["chat", "Chat replies"],
               ["bottles", "Bottle replies"],
               ["community", "Community replies"],
-              ["buddies", "Buddy notes"],
               ["wellness", "Evening wellness check-ins"],
             ] as const).map(([k, label]) => (
               <div key={k} className="flex min-h-12 items-center justify-between gap-3">

@@ -2,10 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
+import { NORA } from "@/data/nora";
 
 const requestSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("listeners") }),
-  z.object({ action: z.literal("start"), listenerId: z.string().uuid() }),
+  z.object({ action: z.literal("start") }),
   z.object({
     action: z.literal("messages"),
     sessionId: z.string().uuid(),
@@ -92,11 +93,11 @@ async function handleChat(request: Request): Promise<Response> {
     const { data, error } = await client
       .from("listeners")
       .select("id, display_name, avatar_key, bio_en, bio_nl, languages, topics_en, topics_nl, status")
-      .eq("is_active", true)
-      .order("sort_order", { ascending: true });
+      .eq("id", NORA.id)
+      .eq("is_active", true);
     if (error) {
-      console.error("[mobile-chat] Could not load chat partners", error);
-      return Response.json({ error: "Chat partners could not be loaded." }, { status: 502 });
+      console.error("[mobile-chat] Could not load Nora", error);
+      return Response.json({ error: "Nora could not be loaded." }, { status: 502 });
     }
     return Response.json({ listeners: data ?? [] });
   }
@@ -118,40 +119,27 @@ async function handleChat(request: Request): Promise<Response> {
         if (!profile || profile.is_blocked) {
           return Response.json({ ok: false, reason: profile ? "blocked" : "busy" });
         }
+        // Every chat is with Nora; nobody is matched or queued for a team member.
         const { data: listener } = await supabaseAdmin
           .from("listeners")
           .select("id")
-          .eq("id", input.listenerId)
+          .eq("id", NORA.id)
           .eq("is_active", true)
           .maybeSingle();
         if (!listener) return Response.json({ ok: false, reason: "busy" });
 
-        const { data: agentId, error: assignmentError } = await supabaseAdmin.rpc(
-          "assign_chat_agent",
-          { _listener_id: input.listenerId, _client_id: userId },
-        );
-        if (assignmentError) throw assignmentError;
         const { data: session, error } = await supabaseAdmin
           .from("chat_sessions")
           .insert({
             client_id: userId,
-            listener_id: input.listenerId,
-            agent_user_id: agentId ?? null,
+            listener_id: listener.id,
+            agent_user_id: null,
             mode: "free",
-            status: agentId ? "ringing" : "queued",
+            status: "queued",
           })
           .select("id")
           .single();
         if (error) throw error;
-        if (agentId) {
-          const { error: routeError } = await supabaseAdmin
-            .from("client_agent_routes")
-            .upsert(
-              { client_id: userId, listener_id: input.listenerId, agent_user_id: agentId },
-              { onConflict: "client_id,listener_id" },
-            );
-          if (routeError) throw routeError;
-        }
         const { logChatEvent } = await import("@/lib/chat.server");
         await logChatEvent(session.id, "request_received", "client", "New request received");
         return Response.json({ ok: true, sessionId: session.id });

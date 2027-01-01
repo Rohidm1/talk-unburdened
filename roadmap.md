@@ -61,3 +61,8 @@
 - [x] Simplified repetitive AI wording while keeping virtual profiles and automated replies clearly identified; removed the redundant active-chat notice.
 - [x] Public native FAQ, linked schema graph, crawler privacy rules, llms-full and sitemap audit; 42 public URLs, private buddy page excluded, no fabricated lastmod dates.
 - [x] Kept anontalk.online and the separate Open Ear domain; desktop/mobile invitation and selected-partner signup page checked, FAQ and metadata checked without JavaScript. 83 tests passed, three opt-in quota tests skipped. Independent review found no high or critical issues. No new account/signup-to-message end-to-end test performed this round.
+
+## Nora round (1 Jan 2027)
+- [x] Chat partner profiles, matching screens, Speed Chat and Buddies removed; old addresses redirect. Community, bottles and dilemmas kept (user confirmed).
+- [x] Nora introduced as the one AI companion: home page, chat, sign-up, FAQ, legal notices, llms files, structured data.
+- [ ] After the next publish: hide the ten old profiles in the database (left visible so the currently published site keeps working until then).

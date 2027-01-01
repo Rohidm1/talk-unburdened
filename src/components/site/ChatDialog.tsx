@@ -15,17 +15,15 @@ import { rollIcebreaker } from "@/lib/icebreakers";
 import { isMuted, playSfx, setMuted } from "@/lib/sfx";
 import { addChatSeconds, awardXp, completeQuest } from "@/lib/gamification";
 import { logEngagement } from "@/lib/engagement";
-import type { Listener } from "@/data/listeners";
+import { NORA } from "@/data/nora";
 import { requestAiReply } from "@/lib/ai-fallback.functions";
 import { en } from "@/locales/en";
 import { takeChatDraft } from "@/lib/chat-draft";
 
 export function ChatDialog({
-  listener,
   sessionId,
   onEnd,
 }: {
-  listener: Listener | null;
   sessionId: string | null;
   onEnd: (reason: "user" | "closed") => void;
 }) {
@@ -47,8 +45,8 @@ export function ChatDialog({
   const turnRef = useRef(0);
   const draftSession = useRef<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
-  const open = !!listener && !!sessionId;
-  const partnerName = listener?.displayName ?? "your chat partner";
+  const open = !!sessionId;
+  const partnerName = NORA.name;
 
   useEffect(() => {
     setMutedState(isMuted());
@@ -68,9 +66,9 @@ export function ChatDialog({
     setNotice(null);
     setConnected(false);
     setUserSpoke(false);
-    if (listener && draftSession.current !== sessionId) {
+    if (draftSession.current !== sessionId) {
       draftSession.current = sessionId;
-      const saved = takeChatDraft(listener.id);
+      const saved = takeChatDraft(NORA.id);
       setDraft(saved);
     }
     turnRef.current += 1;
@@ -120,7 +118,7 @@ export function ChatDialog({
     return () => window.clearInterval(id);
   }, [open]);
 
-  // A soft chime whenever the partner's reply lands.
+  // A soft chime whenever a reply lands.
   const lastCount = useRef(0);
   useEffect(() => {
     const list = messages.data ?? [];
@@ -128,7 +126,7 @@ export function ChatDialog({
       const last = list[list.length - 1];
       if (last && last.sender_role !== "client") {
         setNotice(null);
-        alertUser({ title: "New message", body: "Your chat partner replied.", url: "/?chat=1", tag: "chat", kind: "chat" });
+        alertUser({ title: "New message", body: "Nora replied.", url: "/?chat=1", tag: "chat", kind: "chat" });
         markSeen("chat");
       }
     }
@@ -218,18 +216,14 @@ export function ChatDialog({
             <span className="flex min-w-0 items-center gap-2">
               <button
                 type="button"
-                aria-label="Back to chat partners"
+                aria-label="Close chat"
                 onClick={() => onEnd("user")}
                 className="flex size-11 shrink-0 items-center justify-center rounded-full text-foreground transition active:scale-90 hover:bg-secondary"
               >
                 <ArrowLeft className="size-5" />
               </button>
               <span className="relative shrink-0">
-                {listener?.avatar ? (
-                  <img src={listener.avatar} alt={partnerName} width={40} height={40} className="size-10 rounded-full object-cover" />
-                ) : (
-                  <span className="block size-10 rounded-full bg-secondary" />
-                )}
+                <img src={NORA.avatar} alt="" width={40} height={40} className="size-10 rounded-full" />
                 <span
                   aria-hidden="true"
                   className={`absolute bottom-0 right-0 size-3 rounded-full border-2 border-background ${connected ? "bg-success" : "animate-pulse bg-primary"}`}
@@ -238,7 +232,7 @@ export function ChatDialog({
               <span className="flex min-w-0 flex-col text-left">
                 <span className="truncate text-base">{partnerName}</span>
                 <span className="text-xs font-normal text-muted-foreground">
-                  {answered ? en.chat.humanLabel : messages.data?.some((m) => m.is_ai) ? en.chat.aiStatus : en.chat.waitingStatus}
+                  {answered ? en.chat.humanStatus : en.chat.aiStatus}
                 </span>
               </span>
             </span>
@@ -270,6 +264,11 @@ export function ChatDialog({
           </DialogTitle>
         </DialogHeader>
         <div className="no-scrollbar flex-1 space-y-3 overflow-y-auto overscroll-contain p-4">
+          <div className="mx-auto max-w-md rounded-3xl border border-border bg-card/60 p-5 text-center">
+            <img src={NORA.avatar} alt="" width={56} height={56} className="mx-auto size-14 rounded-full" />
+            <p className="mt-3 font-display text-base font-semibold">{en.chat.welcomeTitle}</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{en.chat.welcomeBody}</p>
+          </div>
           {(messages.data ?? []).map((m) => (
             <div
               key={m.id}
