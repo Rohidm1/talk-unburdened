@@ -18,6 +18,7 @@ import { logEngagement } from "@/lib/engagement";
 import type { Listener } from "@/data/listeners";
 import { requestAiReply } from "@/lib/ai-fallback.functions";
 import { en } from "@/locales/en";
+import { takeChatDraft } from "@/lib/chat-draft";
 
 export function ChatDialog({
   listener,
@@ -44,6 +45,7 @@ export function ChatDialog({
   const [muted, setMutedState] = useState(false);
   const [sent, setSent] = useState(0);
   const turnRef = useRef(0);
+  const draftSession = useRef<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const open = !!listener && !!sessionId;
   const partnerName = listener?.displayName ?? "your chat partner";
@@ -66,6 +68,11 @@ export function ChatDialog({
     setNotice(null);
     setConnected(false);
     setUserSpoke(false);
+    if (listener && draftSession.current !== sessionId) {
+      draftSession.current = sessionId;
+      const saved = takeChatDraft(listener.id);
+      setDraft(saved);
+    }
     turnRef.current += 1;
   }, [sessionId, open]);
 
@@ -262,10 +269,6 @@ export function ChatDialog({
             </span>
           </DialogTitle>
         </DialogHeader>
-        <p role="note" className="border-b border-border bg-muted/40 px-5 py-2 text-xs text-muted-foreground">
-          {en.chat.aiNotice}
-        </p>
-
         <div className="no-scrollbar flex-1 space-y-3 overflow-y-auto overscroll-contain p-4">
           {(messages.data ?? []).map((m) => (
             <div

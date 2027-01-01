@@ -40,13 +40,25 @@ export function faqSchema(answers: readonly Answer[]) {
 export const organizationSchema = {
   "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE_URL}/#organization`,
   name: "Anontalk", url: SITE_URL,
+  description: "A free place for adults to vent and talk under a nickname, without judgment. Everyday conversation, not professional advice.",
 };
 
 export function websiteSchema(description: string) {
   return {
     "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`,
-    name: "Anontalk", url: SITE_URL, description, inLanguage: "en",
+    name: "Anontalk", url: SITE_URL, description, inLanguage: "en", isAccessibleForFree: true,
     publisher: { "@id": organizationSchema["@id"] },
+  };
+}
+
+/** One linked graph; FAQ content comes from the same source as the visible page. */
+export function homeGraphSchema(description: string, answers: readonly Answer[]) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [organizationSchema, websiteSchema(description), webApplicationSchema(description), {
+      ...faqSchema(answers), "@id": `${SITE_URL}/#faq`,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+    }].map(({ "@context": _context, ...node }) => node),
   };
 }
 
@@ -55,7 +67,7 @@ export function webApplicationSchema(description: string, path = "/") {
   return {
     "@context": "https://schema.org", "@type": "WebApplication", "@id": `${SITE_URL}/#webapp`,
     name: "Anontalk", url: new URL(path, SITE_URL).href, description, inLanguage: "en",
-    applicationCategory: "CommunicationApplication", operatingSystem: "Any (web browser)",
+    applicationCategory: "SocialNetworkingApplication", operatingSystem: "Any (web browser)",
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
     featureList: [

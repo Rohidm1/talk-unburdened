@@ -1,6 +1,9 @@
 User-agent: Googlebot
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -14,6 +17,9 @@ Disallow: /_serverFn/
 User-agent: Bingbot
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -27,6 +33,9 @@ Disallow: /_serverFn/
 User-agent: Twitterbot
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -40,6 +49,9 @@ Disallow: /_serverFn/
 User-agent: facebookexternalhit
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -53,6 +65,9 @@ Disallow: /_serverFn/
 User-agent: GPTBot
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -66,6 +81,9 @@ Disallow: /_serverFn/
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -79,6 +97,9 @@ Disallow: /_serverFn/
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -92,6 +113,9 @@ Disallow: /_serverFn/
 User-agent: PerplexityBot
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -105,6 +129,9 @@ Disallow: /_serverFn/
 User-agent: Perplexity-User
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -118,6 +145,9 @@ Disallow: /_serverFn/
 User-agent: ClaudeBot
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -131,6 +161,9 @@ Disallow: /_serverFn/
 User-agent: Claude-User
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -144,6 +177,9 @@ Disallow: /_serverFn/
 User-agent: anthropic-ai
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -157,6 +193,9 @@ Disallow: /_serverFn/
 User-agent: Google-Extended
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -170,6 +209,9 @@ Disallow: /_serverFn/
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -183,6 +225,9 @@ Disallow: /_serverFn/
 User-agent: CCBot
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth
@@ -205,6 +250,9 @@ User-agent: PhindBot
 User-agent: Bravebot
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /admin
 Disallow: /auth
 Disallow: /checkout/
@@ -212,9 +260,28 @@ Disallow: /api/
 Disallow: /chat/
 Disallow: /_serverFn/
 
+User-agent: Bytespider
+Allow: /
+Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
+Disallow: /staff
+Disallow: /admin
+Disallow: /auth
+Disallow: /checkout/
+Disallow: /api/
+Disallow: /chat/
+Disallow: /chat-rooms/
+Disallow: /sessions/
+Disallow: /_serverFn/
+
 User-agent: *
 Allow: /
 Disallow: /account
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /buddies
 Disallow: /staff
 Disallow: /admin
 Disallow: /auth

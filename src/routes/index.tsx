@@ -9,6 +9,7 @@ import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { ListenerCard } from "@/components/site/ListenerCard";
 import { ChatDialog } from "@/components/site/ChatDialog";
+import { FirstMessageDialog } from "@/components/site/FirstMessageDialog";
 import {
   ChatIntro,
   ContactSection,
@@ -46,7 +47,7 @@ import { TrustBadges } from "@/components/site/TrustBadges";
 import { DailyFortune } from "@/components/site/Rewards";
 import { SosCard } from "@/components/site/SosCard";
 import { homeTitle, homeDescription, homeAnswers } from "@/data/home-answers";
-import { pageHead, jsonLd, faqSchema, websiteSchema, webApplicationSchema } from "@/lib/seo";
+import { pageHead, jsonLd, homeGraphSchema } from "@/lib/seo";
 
 
 export const Route = createFileRoute("/")({
@@ -56,7 +57,7 @@ export const Route = createFileRoute("/")({
   }),
   head: () => ({
     ...pageHead({ title: homeTitle, description: homeDescription, path: "/" }),
-    scripts: [jsonLd(faqSchema(homeAnswers)), jsonLd(websiteSchema(homeDescription)), jsonLd(webApplicationSchema(homeDescription))],
+    scripts: [jsonLd(homeGraphSchema(homeDescription, homeAnswers))],
   }),
   component: HomePage,
 });
@@ -73,6 +74,7 @@ function HomePage() {
   const [activeListener, setActiveListener] = useState<Listener | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [pending, setPending] = useState<Listener | null>(null);
+  const [guestListener, setGuestListener] = useState<Listener | null>(null);
   const [mood, setMood] = useState<MoodId | null>(null);
   const [depth, setDepth] = useState<DepthId | null>(null);
   const [searching, setSearching] = useState(false);
@@ -97,7 +99,7 @@ function HomePage() {
 
   async function handleChat(listener: Listener) {
     if (!user) {
-      await navigate({ to: "/auth", search: { partner: listener.id } });
+      setGuestListener(listener);
       return;
     }
     playSfx("click");
@@ -288,6 +290,8 @@ function HomePage() {
         <ContactSection />
       </main>
       <Footer />
+
+      {guestListener ? <FirstMessageDialog key={guestListener.id} listener={guestListener} onClose={() => setGuestListener(null)} /> : null}
 
       <ChatDialog
         listener={activeListener}

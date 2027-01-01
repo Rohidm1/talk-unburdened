@@ -41,7 +41,7 @@ export function Hero({ onStart }: { onStart: () => void }) {
       />
       <div className="relative mx-auto grid w-full max-w-6xl gap-14 px-5 py-24 md:py-32 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="max-w-2xl"
@@ -83,7 +83,7 @@ export function Hero({ onStart }: { onStart: () => void }) {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
           className="hidden rounded-3xl border border-border/70 bg-card/80 p-5 backdrop-blur-xl lg:block"
@@ -92,17 +92,14 @@ export function Hero({ onStart }: { onStart: () => void }) {
             <span className="flex size-8 items-center justify-center rounded-xl bg-primary/15 text-primary">
               <MessageCircle className="size-4" />
             </span>
-            <span className="text-sm font-semibold">Anonymous chat</span>
-            <span className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground">
-              <span className="size-2 animate-pulse rounded-full bg-emerald-500" /> live
-            </span>
+            <span className="text-sm font-semibold">{t("onboarding.example")}</span>
           </div>
           <div className="space-y-3 pt-4 text-sm">
             <p className="max-w-[85%] rounded-2xl bg-secondary/60 px-3 py-2">
               Rough week. I don't really know where to start.
             </p>
             <p className="ml-auto max-w-[85%] rounded-2xl bg-primary px-3 py-2 text-primary-foreground">
-              Start anywhere. I've got time, and nobody here knows who you are.
+              Start anywhere. You can share as much or as little as you like.
             </p>
             <p className="max-w-[85%] rounded-2xl bg-secondary/60 px-3 py-2">
               Okay. It's about work, mostly…

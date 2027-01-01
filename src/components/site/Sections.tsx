@@ -263,12 +263,13 @@ export function Footer() {
             {t("footer.brand")}
           </p>
           <p className="mt-2 max-w-md">{t("footer.disclaimer")}</p>
+          <p className="mt-3 max-w-md text-xs leading-relaxed">{t("onboarding.footerNotice")}</p>
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-2 md:justify-end">
           <a href="/#listeners" className="transition-colors hover:text-foreground">
             {t("nav.profiles")}
           </a>
-          <a href="/#pricing" className="transition-colors hover:text-foreground">
+          <a href="/#free" className="transition-colors hover:text-foreground">
             {t("nav.pricing")}
           </a>
           <Link to="/blog" className="transition-colors hover:text-foreground">

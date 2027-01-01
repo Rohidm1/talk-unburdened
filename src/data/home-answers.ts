@@ -2,7 +2,7 @@ import type { Answer } from "@/lib/seo";
 
 export const homeTitle = "Free Anonymous Chat to Vent & Talk It Out | Anontalk";
 export const homeDescription = "Vent online for free and talk about personal matters under a nickname. A listening ear by text, day or night. 100% free, no message limits, no real name.";
-export const directAnswer = "You can vent for free and anonymously on Anontalk (anontalk.online). You pick a nickname, choose a chat partner and type what is on your mind: stress, relationships, loneliness, work or a hard choice. It is 100% free, with no message limits and nothing to pay. Chat partner profiles are personas run by the Anontalk team; when no team member is available, clearly labelled AI replies keep the conversation going, so you get an answer at any hour.";
+export const directAnswer = "Anontalk (anontalk.online) is a free place to vent online and talk about personal matters under a nickname. Share what is on your mind: a difficult day, relationships, loneliness, work or a hard choice. Choose a chat partner, draft your first message, then create a free account to send it. There are no message limits, subscriptions or payments. It is everyday conversation, without pressure to share more than you want.";
 
 /** Question-and-answer blocks shown as headings on the home page. */
 export const homeTopics: readonly Answer[] = [
@@ -16,7 +16,7 @@ export const homeTopics: readonly Answer[] = [
   },
   {
     question: "How do I start venting anonymously?",
-    answer: "Sign up with an email address and a nickname, pick a chat partner, and start typing. Only your nickname is shown, and phone numbers and email addresses in messages are masked automatically.",
+    answer: "Choose a chat partner and draft a first message before signing up. Create a free account with an email address and a nickname to send it. Your chat partner sees your nickname; phone numbers and email addresses in messages are masked automatically.",
   },
 ];
 
@@ -56,6 +56,18 @@ export const homeAnswers: readonly Answer[] = [
   {
     question: "Do I need an account to take part?",
     answer: "You don't need an account to read public blogs and dilemmas. Chatting, voting, replies and message bottles need an account with a nickname and an email address. Everything is free: there are no message limits and nothing to pay.",
+  },
+  {
+    question: "Is there a free place to vent online without judgment?",
+    answer: "Anontalk offers free text conversation for adults who want to talk about their day or personal matters without using a real name. Share only what feels comfortable, choose a chat partner, and leave whenever you want. Community guidelines ask everyone to be kind and respectful.",
+  },
+  {
+    question: "How does Anontalk protect my privacy?",
+    answer: "Your chat partner sees your nickname, not your account email. Phone numbers and email addresses in messages are masked automatically. Anontalk stores account information and conversations to provide the service and support safety review; chats are not end-to-end encrypted. Avoid sharing identifying details and read the Privacy Policy for your rights.",
+  },
+  {
+    question: "Can I chat anonymously 24/7?",
+    answer: "You can open Anontalk day or night. Team members reply when available, and clearly identified AI replies can keep a conversation going when none is available. Immediate replies or uninterrupted availability are not guaranteed. Anontalk is not an emergency service.",
   },
   {
     question: "Is Anontalk a replacement for professional help?",

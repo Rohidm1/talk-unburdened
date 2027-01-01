@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { directAnswer, homeAnswers, homeTopics } from "@/data/home-answers";
 
 export function DirectAnswer() {
@@ -31,14 +30,16 @@ export function HomeFaq() {
   return (
     <section id="faq" aria-labelledby="home-faq-title" className="mx-auto w-full max-w-3xl px-5 py-16">
       <h2 id="home-faq-title" className="font-display text-2xl font-semibold md:text-3xl">Frequently asked questions about Anontalk</h2>
-      <Accordion type="single" collapsible className="mt-6 [&_[role=region][data-state=closed]]:hidden">
-        {homeAnswers.map(({ question, answer }, index) => (
-          <AccordionItem key={question} value={`answer-${index}`}>
-            <AccordionTrigger className="font-display text-base">{question}</AccordionTrigger>
-            <AccordionContent forceMount className="text-sm leading-relaxed text-muted-foreground data-[state=closed]:hidden">{answer}</AccordionContent>
-          </AccordionItem>
+      <div className="mt-6">
+        {homeAnswers.map(({ question, answer }) => (
+          <details key={question} className="group border-b border-border py-4">
+            <summary className="cursor-pointer font-display text-base font-semibold focus-visible:outline-2 focus-visible:outline-primary">
+              <h3 className="inline">{question}</h3>
+            </summary>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{answer}</p>
+          </details>
         ))}
-      </Accordion>
+      </div>
     </section>
   );
 }

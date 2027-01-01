@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { registrationSchema } from "@/lib/account-access";
 import { lovable } from "@/integrations/lovable/index";
 import { listeners } from "@/data/listeners";
+import { en } from "@/locales/en";
 
 type AuthSearch = { partner?: string; redirect?: string };
 
@@ -42,7 +43,7 @@ function AuthPage() {
   const navigate = useNavigate();
   const { partner: partnerId, redirect } = Route.useSearch();
   const partner = partnerId ? listeners.find((l) => l.id === partnerId) : undefined;
-  const [mode, setMode] = useState<"signin" | "signup">(partner ? "signup" : "signin");
+  const [mode, setMode] = useState<"signin" | "signup">(partnerId ? "signup" : "signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [alias, setAlias] = useState("");
@@ -50,7 +51,7 @@ function AuthPage() {
   const [sent, setSent] = useState(false);
 
   const goNext = () => {
-    if (partner) void navigate({ to: "/", search: { partner: partner.id }, replace: true });
+    if (partnerId) void navigate({ to: "/", search: { partner: partnerId }, replace: true });
     else if (redirect) void navigate({ to: redirect, replace: true });
     else void navigate({ to: "/account", replace: true });
   };
@@ -64,7 +65,7 @@ function AuthPage() {
 
   const google = async () => {
     setBusy(true);
-    if (partner) window.sessionStorage.setItem("at.pendingPartner", partner.id);
+    if (partnerId) window.sessionStorage.setItem("at.pendingPartner", partnerId);
     window.__lovableEvents?.track?.("project.signup_started", { method: "google", with_partner: !!partner });
     const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
     if (result.error) {
@@ -140,7 +141,7 @@ function AuthPage() {
                 {mode === "signin" ? "Welcome back" : partner ? `Message ${partner.displayName}` : "Create your alias"}
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                No real names. Only your alias is ever shown to a chat partner.
+                {en.onboarding.accountValue}
               </p>
 
               <Button

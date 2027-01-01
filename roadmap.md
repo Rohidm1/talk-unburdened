@@ -55,3 +55,9 @@
 ## Admin access round (24 Dec 2026)
 - [x] Admin account for the Open Ear portal: user `rohid` created with staff + admin roles; portal sign-in verified in the browser (Analytics tab renders).
 - [ ] openearteam.com must serve the portal — blocked: `anontalk.online` is set as Primary, so Lovable redirects openearteam.com to it while the app sends /crm-login back to openearteam.com (redirect loop). User must unset the Primary in Project Settings → Project section → Domains → ⋯ → Unset as primary.
+
+## January 2027 customer experience and GEO
+- [x] Gentle first-message composer and free-account invitation, preserving authenticated chat safeguards. Drafts remain unsent in memory and return only to the selected partner.
+- [x] Simplified repetitive AI wording while keeping virtual profiles and automated replies clearly identified; removed the redundant active-chat notice.
+- [x] Public native FAQ, linked schema graph, crawler privacy rules, llms-full and sitemap audit; 42 public URLs, private buddy page excluded, no fabricated lastmod dates.
+- [x] Kept anontalk.online and the separate Open Ear domain; desktop/mobile invitation and selected-partner signup page checked, FAQ and metadata checked without JavaScript. 83 tests passed, three opt-in quota tests skipped. Independent review found no high or critical issues. No new account/signup-to-message end-to-end test performed this round.
