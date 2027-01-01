@@ -8,6 +8,12 @@ export const setMyStatus = createServerFn({ method: "POST" })
     z.object({ availability: z.enum(["available", "break", "offline"]) }).parse(input),
   )
   .handler(async ({ data, context }) => {
+    // Only team members have an availability; the database function enforces it too.
+    const [{ data: isStaff }, { data: isAdmin }] = await Promise.all([
+      context.supabase.rpc("has_role", { _user_id: context.userId, _role: "staff" }),
+      context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" }),
+    ]);
+    if (!isStaff && !isAdmin) throw new Error("Forbidden");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.rpc("set_agent_availability", {
       _agent_user_id: context.userId,

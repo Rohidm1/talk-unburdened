@@ -10,7 +10,11 @@ export const getMyAccount = createServerFn({ method: "GET" })
     const [profileRes, rolesRes, listenerRes, presenceRes] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", userId),
-      supabase.from("listeners").select("*").eq("user_id", userId).maybeSingle(),
+      // The profile-to-account link is not readable through the public API, so the
+      // signed-in team member's own profile is loaded on the server.
+      import("@/integrations/supabase/client.server").then(({ supabaseAdmin }) =>
+        supabaseAdmin.from("listeners").select("*").eq("user_id", userId).maybeSingle(),
+      ),
       supabase
         .from("agent_presence")
         .select("availability, status")

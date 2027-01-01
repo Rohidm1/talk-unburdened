@@ -38,6 +38,8 @@ import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
 import { Route as CrmIndexRouteImport } from './routes/crm/index'
 import { Route as DilemmaIdRouteImport } from './routes/dilemma_.$id'
 import { Route as InviteCodeRouteImport } from './routes/invite.$code'
+import { Route as ApiMobileAuthRouteImport } from './routes/api/mobile/auth'
+import { Route as ApiMobileChatRouteImport } from './routes/api/mobile/chat'
 import { Route as ApiPublicTrackRouteImport } from './routes/api/public/track'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -187,6 +189,16 @@ const InviteCodeRoute = InviteCodeRouteImport.update({
   path: '/invite/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMobileAuthRoute = ApiMobileAuthRouteImport.update({
+  id: '/api/mobile/auth',
+  path: '/api/mobile/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMobileChatRoute = ApiMobileChatRouteImport.update({
+  id: '/api/mobile/chat',
+  path: '/api/mobile/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTrackRoute = ApiPublicTrackRouteImport.update({
   id: '/api/public/track',
   path: '/api/public/track',
@@ -232,6 +244,8 @@ export interface FileRoutesByFullPath {
   '/invite/$code': typeof InviteCodeRoute
   '/blog/': typeof BlogIndexRoute
   '/crm/': typeof CrmIndexRoute
+  '/api/mobile/auth': typeof ApiMobileAuthRoute
+  '/api/mobile/chat': typeof ApiMobileChatRoute
   '/api/public/track': typeof ApiPublicTrackRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -264,6 +278,8 @@ export interface FileRoutesByTo {
   '/invite/$code': typeof InviteCodeRoute
   '/blog': typeof BlogIndexRoute
   '/crm': typeof CrmIndexRoute
+  '/api/mobile/auth': typeof ApiMobileAuthRoute
+  '/api/mobile/chat': typeof ApiMobileChatRoute
   '/api/public/track': typeof ApiPublicTrackRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -299,6 +315,8 @@ export interface FileRoutesById {
   '/invite/$code': typeof InviteCodeRoute
   '/blog/': typeof BlogIndexRoute
   '/crm/': typeof CrmIndexRoute
+  '/api/mobile/auth': typeof ApiMobileAuthRoute
+  '/api/mobile/chat': typeof ApiMobileChatRoute
   '/api/public/track': typeof ApiPublicTrackRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -334,6 +352,8 @@ export interface FileRouteTypes {
     | '/invite/$code'
     | '/blog/'
     | '/crm/'
+    | '/api/mobile/auth'
+    | '/api/mobile/chat'
     | '/api/public/track'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -366,6 +386,8 @@ export interface FileRouteTypes {
     | '/invite/$code'
     | '/blog'
     | '/crm'
+    | '/api/mobile/auth'
+    | '/api/mobile/chat'
     | '/api/public/track'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -400,6 +422,8 @@ export interface FileRouteTypes {
     | '/invite/$code'
     | '/blog/'
     | '/crm/'
+    | '/api/mobile/auth'
+    | '/api/mobile/chat'
     | '/api/public/track'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -433,6 +457,8 @@ export interface RootRouteChildren {
   DilemmaIdRoute: typeof DilemmaIdRoute
   InviteCodeRoute: typeof InviteCodeRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  ApiMobileAuthRoute: typeof ApiMobileAuthRoute
+  ApiMobileChatRoute: typeof ApiMobileChatRoute
   ApiPublicTrackRoute: typeof ApiPublicTrackRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -643,6 +669,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InviteCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mobile/auth': {
+      id: '/api/mobile/auth'
+      path: '/api/mobile/auth'
+      fullPath: '/api/mobile/auth'
+      preLoaderRoute: typeof ApiMobileAuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mobile/chat': {
+      id: '/api/mobile/chat'
+      path: '/api/mobile/chat'
+      fullPath: '/api/mobile/chat'
+      preLoaderRoute: typeof ApiMobileChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/track': {
       id: '/api/public/track'
       path: '/api/public/track'
@@ -718,6 +758,8 @@ const rootRouteChildren: RootRouteChildren = {
   DilemmaIdRoute: DilemmaIdRoute,
   InviteCodeRoute: InviteCodeRoute,
   BlogIndexRoute: BlogIndexRoute,
+  ApiMobileAuthRoute: ApiMobileAuthRoute,
+  ApiMobileChatRoute: ApiMobileChatRoute,
   ApiPublicTrackRoute: ApiPublicTrackRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,

@@ -1531,6 +1531,10 @@ export type Database = {
         }[]
       }
       claim_next_chat: { Args: { _agent_user_id: string }; Returns: string }
+      community_topic_visible: {
+        Args: { _parent_id: string }
+        Returns: boolean
+      }
       complete_sos: {
         Args: Record<PropertyKey, never>
         Returns: {
