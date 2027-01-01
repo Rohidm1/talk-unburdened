@@ -196,3 +196,43 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Native Android app
+
+The Kotlin/Jetpack Compose app lives in `android/`. It uses the existing Talk Unburdened chat service for sign-in, chat partner selection, and conversations. Its mobile REST endpoints are `/api/mobile/auth` and `/api/mobile/chat`; the server's Supabase and AI credentials remain server-side.
+
+The Gradle wrapper is checked in. Open `android/` in Android Studio, or from a terminal run:
+
+```sh
+cd android
+./gradlew testDebugUnitTest
+./gradlew assembleDebug
+```
+
+To change the service URL for a local build, pass `-PtalkUnburdenedApiUrl=https://your-host` to Gradle. The default is `https://anontalk.online`.
+
+### Play Store signing
+
+Create a long-lived upload key and protect the keystore file and passwords. Never commit the keystore or put its passwords in source control:
+
+```sh
+keytool -genkeypair -v \
+  -keystore talk-unburdened-upload.jks \
+  -alias talk-unburdened \
+  -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Encode the keystore as one Base64 line:
+
+```sh
+base64 < talk-unburdened-upload.jks | tr -d '\n' > talk-unburdened-upload.jks.base64
+```
+
+In the repository on GitHub, open **Settings → Secrets and variables → Actions → New repository secret** and add:
+
+1. `KEYSTORE_BASE64`: the contents of `talk-unburdened-upload.jks.base64`.
+2. `KEYSTORE_PASSWORD`: the keystore password chosen above.
+3. `KEY_ALIAS`: `talk-unburdened` (or the alias you chose).
+4. `KEY_PASSWORD`: the key password chosen above.
+
+Alternatively, add them with `gh secret set NAME` and paste each value when prompted. Keep a secure offline backup of the original `.jks` file and its passwords; losing the upload key can block app updates. The workflow always tests and uploads a debug APK. It creates and uploads the signed release AAB plus `mapping.txt` only when all four secrets are present.
