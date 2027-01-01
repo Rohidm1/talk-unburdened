@@ -14,6 +14,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CoffeeDonation } from "@/components/site/CoffeeDonation";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -264,6 +265,7 @@ export function Footer() {
           </p>
           <p className="mt-2 max-w-md">{t("footer.disclaimer")}</p>
           <p className="mt-3 max-w-md text-xs leading-relaxed">{t("onboarding.footerNotice")}</p>
+          <CoffeeDonation />
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-2 md:justify-end">
           <a href="/#nora" className="transition-colors hover:text-foreground">

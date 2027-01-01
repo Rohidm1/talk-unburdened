@@ -26,6 +26,7 @@ import { BottomNav } from "@/components/site/BottomNav";
 import { ConsentBanner } from "@/components/site/ConsentBanner";
 import { getConsent } from "@/lib/consent";
 import { SafeBoundary } from "@/components/site/SafeBoundary";
+import { DonationThanks } from "@/components/site/DonationThanks";
 import { SosOverlay } from "@/components/site/SosOverlay";
 import { SafetyPrompt } from "@/components/site/SafetyPrompt";
 import { WelcomeGate } from "@/components/site/WelcomeGate";
@@ -280,6 +281,7 @@ function RootComponent() {
           <SafeBoundary name="safety"><SafetyPrompt /><ReportDialog /><SosOverlay /></SafeBoundary>
           <SafeBoundary name="referral"><ReferralRedeemer /><WellnessReminder /></SafeBoundary>
           <SafeBoundary name="welcome"><WelcomeGate /></SafeBoundary>
+          <SafeBoundary name="donation"><DonationThanks /></SafeBoundary>
         </PublicOnly>
         <SafeBoundary name="network"><NetworkStatus /></SafeBoundary>
         <SafeBoundary name="consent"><SiteOnly><ConsentBanner /></SiteOnly></SafeBoundary>

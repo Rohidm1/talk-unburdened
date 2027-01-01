@@ -16,7 +16,7 @@
 - Public dilemma detail pages and the sitemap read only prompt columns through a publishable server client; exclude future prompts and paginate sitemap queries without exposing participant data.
 - Sitemap origins use an explicit published-origin match with the customer-domain fallback, preserving custom-domain coverage and excluding preview hosts.
 
-- The platform is free: no action spends credit and the app has no checkout, paywall or balance UI. The shared database spend function only enforces account holds and counts usage, so keep new actions calling it rather than adding charges.
+- The platform is free: no action spends credit and the app has no paywall or balance UI. The only payment is the voluntary footer donation (`src/lib/donation.ts`, fixed amount set on the server, anonymous, unlocks nothing), so nothing may depend on having donated. The shared database spend function only enforces account holds and counts usage, so keep new actions calling it rather than adding charges.
 - Optional analytics, engagement logging and ads run only after cookie consent; essential storage is always allowed.
 - Google Ads tag and conversions live only in `src/lib/google-ads.ts` (loaded by one root component): one tag, consent-gated, events never replayed after a later accept — so ad measurement stays single-sourced and compliant.
 - Cookie choices retain versioned, timestamped browser-local history; settings never clear the active choice, and the root Google Ads listener broadcasts cross-tab changes to all consent consumers to make withdrawal immediate.
