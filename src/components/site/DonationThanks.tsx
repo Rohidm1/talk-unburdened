@@ -10,7 +10,7 @@ export function DonationThanks() {
     if (!result) return;
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${rest}${window.location.hash}`);
     const timer = window.setTimeout(() => {
-      if (result === "success") toast.success(en.coffee.thanksTitle, { description: en.coffee.thanksBody, duration: 8000 });
+      if (result === "success") toast.success(en.coffee.thanksTitle, { description: en.coffee.thanksBody, duration: 8000, position: "top-center" });
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
