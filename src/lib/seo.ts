@@ -71,7 +71,9 @@ export function webApplicationSchema(description: string, path = "/") {
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
     featureList: [
-      "Free text chat with Nora, a supportive AI companion, under a nickname",
+      "Free chat with Nora, a supportive AI companion, under a nickname",
+      "Voice mode: speak out loud and hear Nora answer in a warm voice",
+      "Nora replies in the language you write or speak in",
       "Vent and talk about personal matters with no message limit",
       "Available 24/7 with replies within moments",
       "Community board, message bottles, dilemmas and wellness tools",

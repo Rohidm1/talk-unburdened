@@ -1,7 +1,7 @@
 import { ArrowRight, Clock, HeartHandshake, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Reveal";
-import { NORA } from "@/data/nora";
+import { NoraOrb } from "@/components/site/NoraOrb";
 import { en } from "@/locales/en";
 
 /** The home page introduction to Nora, Anontalk's one AI companion. */
@@ -17,8 +17,7 @@ export function NoraIntro({ onStart, busy }: { onStart: () => void; busy: boolea
       <Reveal>
         <div className="glass grid gap-8 rounded-3xl p-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:p-10">
           <div className="relative mx-auto size-32 shrink-0 md:size-40">
-            <span aria-hidden="true" className="absolute inset-0 animate-pulse rounded-full bg-primary/20 blur-2xl" />
-            <img src={NORA.avatar} alt="" width={160} height={160} loading="lazy" className="relative size-full rounded-full" />
+            <NoraOrb className="size-full" />
           </div>
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">{copy.eyebrow}</p>

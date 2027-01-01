@@ -66,3 +66,9 @@
 - [x] Chat partner profiles, matching screens, Speed Chat and Buddies removed; old addresses redirect. Community, bottles and dilemmas kept (user confirmed).
 - [x] Nora introduced as the one AI companion: home page, chat, sign-up, FAQ, legal notices, llms files, structured data.
 - [ ] After the next publish: hide the ten old profiles in the database (left visible so the currently published site keeps working until then).
+
+## Nora voice round (1 Jan 2027)
+- [x] Aura orb (lavender, peach, twilight) with idle, listening, thinking, speaking and laughing states on the home page, sign-up, chat and voice mode.
+- [x] Voice mode in the chat: microphone, speech to text, Nora's spoken replies in the voice the user picked (Sulafat), device-voice fallback. Checked in the browser with a spoken Dutch message: transcribed, answered in Dutch, spoken reply returned, turn saved as text.
+- [x] Nora replies in the visitor's language and may laugh softly when the mood is light; FAQ, llms files, privacy notice updated.
+- [ ] Not heard by a person yet: the user should listen to Nora's tone and laughter on a real phone and report back.

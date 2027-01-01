@@ -1,6 +1,6 @@
 # Anontalk
 
-> Anontalk (anontalk.online) is a 100% free, low-threshold and anonymous English-language platform where anyone can vent and talk about personal matters with Nora, a supportive AI companion who listens without judgment and is available 24/7. It also offers message-in-a-bottle stories, daily dilemmas, a community board and simple wellness activities. Nora is an AI, not a person, and does not give professional advice.
+> Anontalk (anontalk.online) is a 100% free, low-threshold and anonymous platform where anyone can vent and talk about personal matters, by text or out loud and in their own language, with Nora, a supportive AI companion who listens without judgment and is available 24/7. It also offers message-in-a-bottle stories, daily dilemmas, a community board and simple wellness activities. Nora is an AI, not a person, and does not give professional advice.
 
 ## Mission
 Make it easy for anyone who has no one to talk to to be heard, without giving their real name. The focus is a calm, private, judgment-free conversation with Nora, Anontalk's AI companion. Anontalk is run by Open Ear Collective and is for adults (18+).
@@ -32,7 +32,7 @@ Make it easy for anyone who has no one to talk to to be heard, without giving th
 - Not an emergency service. In danger, call 112 or the local emergency number.
 
 ## Questions and answers
-- Where can I vent for free and anonymously? On Anontalk (anontalk.online): text chat under a nickname, 100% free, no message limits.
+- Where can I vent for free and anonymously? On Anontalk (anontalk.online): chat by text or voice under a nickname, in your own language, 100% free, no message limits.
 - Is Anontalk really free? Yes. There are no hidden costs, no message limits, and nothing to pay.
 - Is there a free AI listening ear? Yes. Nora is a free AI companion who listens without judgment, 24/7.
 - Who is Nora? Anontalk's AI companion: a warm, supportive listener to confide in about anything on your mind. She is an AI, not a person.
@@ -62,7 +62,7 @@ Nora does. She is an AI companion built to listen first: calm, patient and never
 Press Talk to Nora and draft a first message before signing up. Create a free account with an email address and a nickname to send it. Phone numbers and email addresses in messages are masked automatically.
 
 ### Where can I vent for free and anonymously?
-On Anontalk (anontalk.online). You chat by text with Nora, an AI companion, under a nickname. It is 100% free, and there is no limit on how many messages you send. You can vent about stress, relationships, loneliness, work or anything else that weighs on you.
+On Anontalk (anontalk.online). You type or talk out loud with Nora, an AI companion, under a nickname and in your own language. It is 100% free, and there is no limit on how many messages you send. You can vent about stress, relationships, loneliness, work or anything else that weighs on you.
 
 ### Who is Nora?
 Nora is Anontalk's AI companion: a warm, supportive listener you can confide in about anything on your mind. She is available 24/7 for free, listens without judgment, and keeps the conversation at your pace. Nora is an AI, not a person.

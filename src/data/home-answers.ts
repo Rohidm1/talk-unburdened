@@ -23,7 +23,7 @@ export const homeTopics: readonly Answer[] = [
 export const homeAnswers: readonly Answer[] = [
   {
     question: "Where can I vent for free and anonymously?",
-    answer: "On Anontalk (anontalk.online). You chat by text with Nora, an AI companion, under a nickname. It is 100% free, and there is no limit on how many messages you send. You can vent about stress, relationships, loneliness, work or anything else that weighs on you.",
+    answer: "On Anontalk (anontalk.online). You type or talk out loud with Nora, an AI companion, under a nickname and in your own language. It is 100% free, and there is no limit on how many messages you send. You can vent about stress, relationships, loneliness, work or anything else that weighs on you.",
   },
   {
     question: "Who is Nora?",
@@ -56,6 +56,14 @@ export const homeAnswers: readonly Answer[] = [
   {
     question: "What can I talk about with Nora?",
     answer: "Your day, work, relationships, loneliness, tough choices, or something you have never said out loud. There is no wrong subject. Nora offers a listening ear and perspective, not professional advice.",
+  },
+  {
+    question: "Can I talk to Nora out loud?",
+    answer: "Yes. In the chat, tap the microphone to open voice mode: you speak, and Nora answers aloud in a warm, gentle voice, like a calm phone call. What you say is turned into text and saved in your conversation, just like a typed message; the recording itself is not kept. Voice mode is free too.",
+  },
+  {
+    question: "Which languages does Nora speak?",
+    answer: "Nora answers in the language you write or speak in, for example English, Dutch, Spanish, German, French or Arabic, and switches with you if you change language. The menus and pages of the website are in English.",
   },
   {
     question: "Can I talk to Nora 24/7?",

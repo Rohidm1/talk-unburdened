@@ -32,6 +32,8 @@ import { Route as VentAnonymouslyRouteImport } from './routes/vent-anonymously'
 import { Route as WellnessRouteImport } from './routes/wellness'
 import { Route as DotwellKnownAssetlinksDotjsonRouteImport } from './routes/[.]well-known.assetlinks[.]json'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as ApiNoraListenRouteImport } from './routes/api/nora-listen'
+import { Route as ApiNoraVoiceRouteImport } from './routes/api/nora-voice'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
@@ -159,6 +161,16 @@ const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiNoraListenRoute = ApiNoraListenRouteImport.update({
+  id: '/api/nora-listen',
+  path: '/api/nora-listen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiNoraVoiceRoute = ApiNoraVoiceRouteImport.update({
+  id: '/api/nora-voice',
+  path: '/api/nora-voice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -238,6 +250,8 @@ export interface FileRoutesByFullPath {
   '/wellness': typeof WellnessRoute
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/api/nora-listen': typeof ApiNoraListenRoute
+  '/api/nora-voice': typeof ApiNoraVoiceRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/dilemma/$id': typeof DilemmaIdRoute
@@ -272,6 +286,8 @@ export interface FileRoutesByTo {
   '/wellness': typeof WellnessRoute
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/api/nora-listen': typeof ApiNoraListenRoute
+  '/api/nora-voice': typeof ApiNoraVoiceRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/dilemma/$id': typeof DilemmaIdRoute
@@ -309,6 +325,8 @@ export interface FileRoutesById {
   '/wellness': typeof WellnessRoute
   '/.well-known/assetlinks.json': typeof DotwellKnownAssetlinksDotjsonRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/api/nora-listen': typeof ApiNoraListenRoute
+  '/api/nora-voice': typeof ApiNoraVoiceRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/dilemma_/$id': typeof DilemmaIdRoute
@@ -346,6 +364,8 @@ export interface FileRouteTypes {
     | '/wellness'
     | '/.well-known/assetlinks.json'
     | '/account'
+    | '/api/nora-listen'
+    | '/api/nora-voice'
     | '/blog/$slug'
     | '/checkout/return'
     | '/dilemma/$id'
@@ -380,6 +400,8 @@ export interface FileRouteTypes {
     | '/wellness'
     | '/.well-known/assetlinks.json'
     | '/account'
+    | '/api/nora-listen'
+    | '/api/nora-voice'
     | '/blog/$slug'
     | '/checkout/return'
     | '/dilemma/$id'
@@ -416,6 +438,8 @@ export interface FileRouteTypes {
     | '/wellness'
     | '/.well-known/assetlinks.json'
     | '/_authenticated/account'
+    | '/api/nora-listen'
+    | '/api/nora-voice'
     | '/blog/$slug'
     | '/checkout/return'
     | '/dilemma_/$id'
@@ -452,6 +476,8 @@ export interface RootRouteChildren {
   VentAnonymouslyRoute: typeof VentAnonymouslyRoute
   WellnessRoute: typeof WellnessRoute
   DotwellKnownAssetlinksDotjsonRoute: typeof DotwellKnownAssetlinksDotjsonRoute
+  ApiNoraListenRoute: typeof ApiNoraListenRoute
+  ApiNoraVoiceRoute: typeof ApiNoraVoiceRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   DilemmaIdRoute: typeof DilemmaIdRoute
@@ -627,6 +653,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/nora-listen': {
+      id: '/api/nora-listen'
+      path: '/api/nora-listen'
+      fullPath: '/api/nora-listen'
+      preLoaderRoute: typeof ApiNoraListenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/nora-voice': {
+      id: '/api/nora-voice'
+      path: '/api/nora-voice'
+      fullPath: '/api/nora-voice'
+      preLoaderRoute: typeof ApiNoraVoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -753,6 +793,8 @@ const rootRouteChildren: RootRouteChildren = {
   VentAnonymouslyRoute: VentAnonymouslyRoute,
   WellnessRoute: WellnessRoute,
   DotwellKnownAssetlinksDotjsonRoute: DotwellKnownAssetlinksDotjsonRoute,
+  ApiNoraListenRoute: ApiNoraListenRoute,
+  ApiNoraVoiceRoute: ApiNoraVoiceRoute,
   BlogSlugRoute: BlogSlugRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
   DilemmaIdRoute: DilemmaIdRoute,

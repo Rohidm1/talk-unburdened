@@ -5,7 +5,7 @@ import { openReport } from "@/components/site/ReportDialog";
 import { markSeen } from "@/hooks/useBadges";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowLeft, Flag, Dices, SendHorizonal, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, Flag, Dices, Mic, SendHorizonal, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -19,6 +19,8 @@ import { NORA } from "@/data/nora";
 import { requestAiReply } from "@/lib/ai-fallback.functions";
 import { en } from "@/locales/en";
 import { takeChatDraft } from "@/lib/chat-draft";
+import { NoraOrb } from "@/components/site/NoraOrb";
+import { VoiceMode } from "@/components/site/VoiceMode";
 
 export function ChatDialog({
   sessionId,
@@ -42,6 +44,7 @@ export function ChatDialog({
   const [notice, setNotice] = useState<string | null>(null);
   const [muted, setMutedState] = useState(false);
   const [sent, setSent] = useState(0);
+  const [voiceOpen, setVoiceOpen] = useState(false);
   const turnRef = useRef(0);
   const draftSession = useRef<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -66,6 +69,7 @@ export function ChatDialog({
     setNotice(null);
     setConnected(false);
     setUserSpoke(false);
+    setVoiceOpen(false);
     if (draftSession.current !== sessionId) {
       draftSession.current = sessionId;
       const saved = takeChatDraft(NORA.id);
@@ -166,25 +170,25 @@ export function ChatDialog({
     }
   }, [answered]);
 
-  const submit = async () => {
-    const body = draft.trim();
-    if (!body || !sessionId || sending) return;
-    if (!(await confirmSafeToSend(body))) return;
+  /** Sends one customer message, typed or spoken, through the same checks. */
+  const sendBody = async (body: string, restoreDraft: boolean): Promise<boolean> => {
+    if (!body || !sessionId || sending) return false;
+    if (!(await confirmSafeToSend(body))) return false;
     setSending(true);
-    setDraft("");
+    if (restoreDraft) setDraft("");
     setUserSpoke(true);
     playSfx("send");
     try {
       const result = await send({ data: { sessionId, body } });
       if (!result.ok) {
-        setDraft(body);
+        if (restoreDraft) setDraft(body);
         if (result.reason === "closed") {
           toast.error("This chat has ended.");
           onEnd("closed");
         } else {
           toast.error("Your message could not be sent. Please try again.");
         }
-        return;
+        return false;
       }
       await messages.refetch();
       setNotice(null);
@@ -199,13 +203,18 @@ export function ChatDialog({
         return next;
       });
       if (!answered) setNotice(en.chat.aiWaiting);
+      return true;
     } catch {
-      setDraft(body);
+      if (restoreDraft) setDraft(body);
       toast.error("Your message could not be sent. Please try again.");
+      return false;
     } finally {
       setSending(false);
     }
   };
+
+  const submit = () => sendBody(draft.trim(), true);
+  const speakBody = (body: string) => sendBody(body.trim().slice(0, 2000), false);
 
   return (
     <>
@@ -223,7 +232,7 @@ export function ChatDialog({
                 <ArrowLeft className="size-5" />
               </button>
               <span className="relative shrink-0">
-                <img src={NORA.avatar} alt="" width={40} height={40} className="size-10 rounded-full" />
+                <NoraOrb state={partnerTyping ? "thinking" : draft.trim() ? "listening" : "idle"} className="size-10" />
                 <span
                   aria-hidden="true"
                   className={`absolute bottom-0 right-0 size-3 rounded-full border-2 border-background ${connected ? "bg-success" : "animate-pulse bg-primary"}`}
@@ -265,7 +274,7 @@ export function ChatDialog({
         </DialogHeader>
         <div className="no-scrollbar flex-1 space-y-3 overflow-y-auto overscroll-contain p-4">
           <div className="mx-auto max-w-md rounded-3xl border border-border bg-card/60 p-5 text-center">
-            <img src={NORA.avatar} alt="" width={56} height={56} className="mx-auto size-14 rounded-full" />
+            <NoraOrb className="mx-auto block size-16" />
             <p className="mt-3 font-display text-base font-semibold">{en.chat.welcomeTitle}</p>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{en.chat.welcomeBody}</p>
           </div>
@@ -332,15 +341,35 @@ export function ChatDialog({
           />
           <Button
             size="icon"
+            variant="outline"
+            aria-label={en.voice.open}
+            title={en.voice.open}
+            className="shrink-0 border-primary/60 text-primary"
+            onClick={() => setVoiceOpen(true)}
+          >
+            <Mic className="size-4" />
+          </Button>
+          <Button
+            size="icon"
+            aria-label={en.chat.send}
+            className="shrink-0"
             disabled={sending || !draft.trim()}
             onClick={() => void submit()}
           >
             <SendHorizonal className="size-4" />
           </Button>
-          <Button variant="outline" onClick={() => onEnd("user")}>
+          <Button variant="outline" className="shrink-0 max-sm:hidden" onClick={() => onEnd("user")}>
             End
           </Button>
         </div>
+        {voiceOpen && sessionId ? (
+          <VoiceMode
+            messages={messages.data ?? []}
+            humanJoined={answered}
+            sendBody={speakBody}
+            onClose={() => setVoiceOpen(false)}
+          />
+        ) : null}
       </DialogContent>
     </Dialog>
     </>

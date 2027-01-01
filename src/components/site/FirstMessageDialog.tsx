@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { NORA } from "@/data/nora";
+import { NoraOrb } from "@/components/site/NoraOrb";
 import { en } from "@/locales/en";
 import { rememberChatDraft, clearChatDraft } from "@/lib/chat-draft";
 
@@ -15,7 +16,7 @@ export function FirstMessageDialog({ onClose }: { onClose: () => void }) {
     <Dialog open onOpenChange={(open) => { if (!open) { clearChatDraft(); onClose(); } }}>
       <DialogContent className="max-h-[90dvh] w-[calc(100%_-_2rem)] overflow-y-auto rounded-3xl border-border bg-card sm:max-w-md">
         <DialogHeader>
-          <img src={NORA.avatar} alt="" width={56} height={56} className="mb-2 size-14 rounded-full" />
+          <NoraOrb className="mb-2 size-14" />
           <DialogTitle className="font-display text-2xl">{invited ? copy.continueTitle : copy.title}</DialogTitle>
           <DialogDescription>{invited ? copy.continueDescription : copy.description}</DialogDescription>
         </DialogHeader>

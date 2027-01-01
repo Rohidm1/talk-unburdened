@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { registrationSchema } from "@/lib/account-access";
 import { lovable } from "@/integrations/lovable/index";
 import { NORA } from "@/data/nora";
+import { NoraOrb } from "@/components/site/NoraOrb";
 import { en } from "@/locales/en";
 
 type AuthSearch = { chat?: 1; redirect?: string };
@@ -130,7 +131,7 @@ function AuthPage() {
             <>
               {forNora ? (
                 <div className="mb-5 flex items-center gap-3 rounded-2xl bg-secondary p-3">
-                  <img src={NORA.avatar} alt="" width={56} height={56} className="size-14 rounded-full" />
+                  <NoraOrb className="size-14" />
                   <p className="text-sm">
                     <span className="block font-semibold">Nora is ready to listen</span>
                     <span className="text-muted-foreground">Choose a nickname and your message goes straight to her. It is completely free.</span>

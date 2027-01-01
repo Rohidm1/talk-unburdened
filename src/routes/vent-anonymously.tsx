@@ -22,7 +22,7 @@ const url = "https://anontalk.online/vent-anonymously";
 const faqs = [
   {
     q: "Where can I vent for free online?",
-    a: "On Anontalk. You vent by text under a nickname, it is 100% free, and there is no limit on how many messages you send.",
+    a: "On Anontalk. You vent by typing or talking out loud, under a nickname, it is 100% free, and there is no limit on how many messages you send.",
   },
   {
     q: "Can I really vent to someone without telling them who I am?",

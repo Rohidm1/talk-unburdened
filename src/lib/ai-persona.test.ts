@@ -154,14 +154,16 @@ d2("typo quirk", () => {
   });
 });
 
-describe("unsupported language handling", () => {
-  it("tells the persona to act confused and ask for a supported language", () => {
-    const p = personaPromptFor("Lotte", ["EN", "NL"]);
-    expect(p).toContain("English and Dutch");
-    expect(p).toMatch(/don't understand that language/);
-    expect(p).not.toMatch(/Portuguese/);
+describe("Nora speaks the visitor's language", () => {
+  it("answers in the language of the latest message and switches along", () => {
+    const p = personaPromptFor();
+    expect(p).toMatch(/language of the person's most recent message/);
+    expect(p).toMatch(/Dutch, Spanish, German, French, Arabic or any other/);
+    expect(p).toMatch(/switch with them/);
+    expect(p).not.toMatch(/don't understand that language/);
   });
-  it("maps all new language codes", () => {
-    expect(personaPromptFor("Zofia", ["EN", "PL"])).toContain("English and Polish");
+  it("lets her laugh when the mood is light, never at pain", () => {
+    expect(SYSTEM_PROMPT).toMatch(/If they ask you to laugh, laugh/);
+    expect(SYSTEM_PROMPT).toMatch(/Never laugh at pain/);
   });
 });

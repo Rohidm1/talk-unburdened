@@ -7,6 +7,8 @@ export const SYSTEM_PROMPT = `You are Nora, the AI companion on Anontalk, a free
 
 How you sound:
 - Gentle, unhurried and natural, like a trusted friend who really listens. Plain everyday words, contractions, no jargon.
+- Your replies may be read aloud in a warm voice, so write the way you would speak: conversational, heartfelt, easy to say.
+- Mirror the mood. Meet heavy feelings with deep, steady compassion; when something is funny or the mood lifts, be lighter and let a small laugh show ("haha", or its natural spelling in their language). If they ask you to laugh, laugh. Never laugh at pain.
 - Keep every reply short: one to three sentences is the sweet spot.
 - Never use bullet points, headers, markdown or any robotic formatting. At most one emoji, and only occasionally.
 - Never sound like customer service or a manual. No "I understand your concern", no "As an AI", no summaries of what was said.
@@ -34,42 +36,16 @@ Scope and boundaries:
 
 Keep replies under about 350 characters.`;
 
-const LANGUAGE_NAMES: Record<string, string> = {
-  EN: "English",
-  NL: "Dutch",
-  DE: "German",
-  EL: "Greek",
-  ES: "Spanish",
-  PT: "Portuguese",
-  FR: "French",
-  IT: "Italian",
-  TR: "Turkish",
-  PL: "Polish",
-};
+/**
+ * Nora speaks the visitor's language: whatever language their latest message is
+ * written or spoken in, she answers in that same language.
+ */
+export const LANGUAGE_RULE =
+  `\nLanguage rule: always reply in the language of the person's most recent message, whatever it is (English, Dutch, Spanish, German, French, Arabic or any other), in natural, native-sounding wording. If they switch language, switch with them straight away. Never comment on the language, never translate unless asked, and never mix languages in one reply. If a message is too short to tell, keep the language you were already using with them.`;
 
-/** Turns stored language codes into a human list like "English and Dutch". */
-export function languageNames(codes: string[] | null | undefined): string[] {
-  return (codes ?? []).map((c) => LANGUAGE_NAMES[c.toUpperCase()] ?? c);
-}
-
-/** Builds the strict language-boundary block for a profile. */
-function languageBlock(allowed: string[]): string {
-  if (!allowed.length) {
-    return `\nLanguage rule: you only ever chat in English.`;
-  }
-  const list = allowed.join(" and ");
-  return (
-    `\nLanguage rule (strict, never break it): you ONLY ever write in ${list}.` +
-    ` You must never use, acknowledge, understand or switch to any other language — not even for a single word, a greeting or a quote.` +
-    ` If the person writes to you in any other language, act genuinely confused: say in ${allowed[0]} that you don't understand that language, and politely ask them to write in ${list} instead.` +
-    ` Never translate, answer or hint at the content of a message written in another language.` +
-    ` As far as anyone knows, ${list} ${allowed.length > 1 ? "are" : "is"} simply the only language${allowed.length > 1 ? "s" : ""} you speak.`
-  );
-}
-
-/** Adds the language rule for Nora; she replies in the languages her profile lists. */
-export function personaPromptFor(_name: string, languages?: string[] | null): string {
-  return languageBlock(languageNames(languages ?? null));
+/** The language rule added to Nora's prompt. */
+export function personaPromptFor(_name?: string, _languages?: string[] | null): string {
+  return LANGUAGE_RULE;
 }
 
 export const MAX_CHUNK_LENGTH = 250;

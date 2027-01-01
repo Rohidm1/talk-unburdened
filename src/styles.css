@@ -548,3 +548,132 @@ body {
     touch-action: manipulation;
   }
 }
+
+/* Nora's aura orb: lavender, warm peach and twilight blue light. */
+:root {
+  --orb-lavender: oklch(0.8 0.11 300);
+  --orb-peach: oklch(0.87 0.1 62);
+  --orb-twilight: oklch(0.3 0.13 272);
+}
+.nora-orb {
+  --orb-level: 0;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  isolation: isolate;
+}
+.nora-orb > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+}
+.nora-orb-halo {
+  inset: -22% !important;
+  background: radial-gradient(circle, color-mix(in oklab, var(--orb-peach) 55%, transparent), color-mix(in oklab, var(--orb-lavender) 35%, transparent) 45%, transparent 70%);
+  filter: blur(10px);
+  opacity: calc(0.45 + var(--orb-level) * 0.55);
+  transform: scale(calc(1 + var(--orb-level) * 0.25));
+  animation: orb-breathe 7s ease-in-out infinite;
+  z-index: -1;
+}
+.nora-orb-core {
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 60%, var(--orb-lavender), var(--orb-twilight) 78%);
+  box-shadow: inset 0 0 18px color-mix(in oklab, var(--orb-twilight) 70%, transparent), 0 0 24px -6px var(--orb-lavender);
+  transform: scale(calc(1 + var(--orb-level) * 0.1));
+  animation: orb-breathe 7s ease-in-out infinite;
+}
+.nora-orb-core > span {
+  position: absolute;
+  border-radius: 9999px;
+}
+.nora-orb-flow {
+  inset: -20%;
+  background: conic-gradient(from 0deg, transparent, color-mix(in oklab, var(--orb-peach) 80%, transparent), transparent 40%, color-mix(in oklab, var(--orb-lavender) 80%, transparent), transparent 75%);
+  filter: blur(6px);
+  opacity: 0.8;
+  animation: orb-drift 18s linear infinite;
+}
+.nora-orb-flow-b {
+  inset: -5%;
+  opacity: 0.55;
+  animation: orb-drift 26s linear infinite reverse;
+}
+.nora-orb-shine {
+  inset: 8% 30% 52% 14%;
+  background: radial-gradient(circle, oklch(1 0 0 / 0.55), transparent 70%);
+  filter: blur(3px);
+}
+.nora-orb-ripple {
+  border: 1px solid color-mix(in oklab, var(--orb-lavender) 70%, transparent);
+  opacity: 0;
+}
+.nora-orb-sparks {
+  pointer-events: none;
+}
+.nora-orb-sparks i {
+  position: absolute;
+  width: 7%;
+  height: 7%;
+  min-width: 2px;
+  min-height: 2px;
+  border-radius: 9999px;
+  background: var(--orb-peach);
+  box-shadow: 0 0 8px var(--orb-peach);
+  opacity: 0;
+}
+.nora-orb-sparks i:nth-child(1) { top: -6%; left: 22%; }
+.nora-orb-sparks i:nth-child(2) { top: 8%; right: -6%; animation-delay: 0.18s; }
+.nora-orb-sparks i:nth-child(3) { bottom: 2%; right: 8%; animation-delay: 0.36s; }
+.nora-orb-sparks i:nth-child(4) { bottom: -6%; left: 30%; animation-delay: 0.54s; }
+.nora-orb-sparks i:nth-child(5) { top: 40%; left: -8%; animation-delay: 0.72s; }
+
+/* Listening: leans in slightly, with gentle ripples of light. */
+.nora-orb[data-state="listening"] .nora-orb-core { animation: orb-lean 2.6s ease-in-out infinite; }
+.nora-orb[data-state="listening"] .nora-orb-ripple { animation: orb-ripple 2.4s ease-out infinite; }
+.nora-orb[data-state="listening"] .nora-orb-ripple-late { animation-delay: 1.2s; }
+/* Thinking: a slower, inward glow. */
+.nora-orb[data-state="thinking"] .nora-orb-flow { animation-duration: 6s; }
+.nora-orb[data-state="thinking"] .nora-orb-halo { animation-duration: 3s; }
+/* Speaking and laughing: flows, shimmers and brightens with her voice. */
+.nora-orb[data-state="speaking"] .nora-orb-flow,
+.nora-orb[data-state="laughing"] .nora-orb-flow { animation-duration: 5s; opacity: 1; }
+.nora-orb[data-state="speaking"] .nora-orb-core,
+.nora-orb[data-state="laughing"] .nora-orb-core { filter: brightness(calc(1.08 + var(--orb-level) * 0.45)); animation: orb-shimmer 1.8s ease-in-out infinite; }
+.nora-orb[data-state="laughing"] .nora-orb-core { animation: orb-laugh 0.7s ease-in-out infinite; }
+.nora-orb[data-state="laughing"] .nora-orb-sparks i { animation-name: orb-spark; animation-duration: 1.1s; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+
+@keyframes orb-breathe {
+  0%, 100% { scale: 0.96; }
+  50% { scale: 1.04; }
+}
+@keyframes orb-drift {
+  to { rotate: 360deg; }
+}
+@keyframes orb-lean {
+  0%, 100% { scale: 1.02; translate: 0 0; }
+  50% { scale: 1.07; translate: 0 2%; }
+}
+@keyframes orb-ripple {
+  0% { scale: 1; opacity: 0.7; }
+  100% { scale: 1.55; opacity: 0; }
+}
+@keyframes orb-shimmer {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.05; }
+}
+@keyframes orb-laugh {
+  0%, 100% { scale: 1; translate: 0 0; }
+  30% { scale: 1.08; translate: 0 -3%; }
+  60% { scale: 1.03; translate: 0 1%; }
+}
+@keyframes orb-spark {
+  0% { opacity: 0; scale: 0.4; }
+  35% { opacity: 1; scale: 1.5; }
+  100% { opacity: 0; scale: 0.6; translate: 0 -40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nora-orb *, .nora-orb { animation: none !important; }
+  .nora-orb[data-state="listening"] .nora-orb-ripple { opacity: 0.5; scale: 1.2; }
+}
